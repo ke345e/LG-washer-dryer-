@@ -571,25 +571,23 @@
           </label>
         </div>
 
-        <!-- Cupboard Products (Matched to user's cupboard photo) -->
+        <!-- Cupboard Products (Exact 7 items from cupboard photo, all pre-ticked) -->
         <div style="padding:11px 12px; border-radius:var(--radius-sm); background:var(--elev); border:1px solid var(--border); margin-bottom:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-            <strong style="font-size:13px;">🧴 Your Bristol Cupboard (Matched to Photo)</strong>
-            <span class="badge b-green">Default Supplies</span>
+            <strong style="font-size:13px;">🧴 Your Bristol Cupboard</strong>
+            <span class="badge b-green" id="cupboardCountBadge">7/7 Available</span>
           </div>
           <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-            Always included: <strong>P&amp;G 3-Chamber Blue Pods</strong> + <strong>Manor Distilled Malt Vinegar</strong>. Store extras stay separated under Optional Store Upgrades unless ticked below.
+            Everything from your cupboard photo is pre-ticked and available for the AI to use. Untick an item only if you run out.
           </div>
-          <div class="pill-row" id="podTypeRow" style="margin-bottom:8px;">
-            <button type="button" class="choice-pill active" data-pod="ariel">Pods: Ariel All-in-1 / Platinum</button>
-            <button type="button" class="choice-pill" data-pod="bold">Pods: Bold All-in-1 Spring Awakening</button>
-          </div>
-          <div class="section-label" style="margin-top:8px; margin-bottom:4px;">Optional Extras (Tick if you bought them)</div>
           <div class="cupboard-grid">
-            <label class="chk-card"><input type="checkbox" id="extraColourLiquid" /> Colour-Safe Liquid</label>
-            <label class="chk-card"><input type="checkbox" id="extraCalgon" /> Calgon / Water Softener</label>
-            <label class="chk-card"><input type="checkbox" id="extraSoftener" /> Fabric Softener</label>
-            <label class="chk-card"><input type="checkbox" id="extraDryerBalls" /> Wool Dryer Balls</label>
+            <label class="chk-card"><input type="checkbox" id="cupIneosDetergent" checked /> INEOS Non Bio Laundry Liquid (No. 05 Sea Minerals + Wild Jasmine)</label>
+            <label class="chk-card"><input type="checkbox" id="cupIneosSoftener" checked /> INEOS Fabric Conditioner (No. 40 Rhubarb + Pomegranate)</label>
+            <label class="chk-card"><input type="checkbox" id="cupAceColours" checked /> ACE Ultra for Colours (Active-Oxygen)</label>
+            <label class="chk-card"><input type="checkbox" id="cupVanishWhite" checked /> Vanish Oxi Action Crystal White (Powder)</label>
+            <label class="chk-card"><input type="checkbox" id="cupGlowhite" checked /> Dr. Beckmann Glowhite Everyday Whitening (Sachets)</label>
+            <label class="chk-card"><input type="checkbox" id="cupVinegar" checked /> Manor Vinegar Distilled Malt Vinegar</label>
+            <label class="chk-card"><input type="checkbox" id="cupBluePods" checked /> 3-Chamber Blue Laundry Pods</label>
           </div>
         </div>
 
@@ -1088,8 +1086,18 @@
       model: 'bw_model',
       thinking: 'bw_thinking',
       tariff: 'bw_tariff',
-      cupboard: 'bw_cupboard'
+      cupboard: 'bw_cupboard_v2'
     };
+
+    const CUPBOARD_ITEMS = [
+      { key: 'ineosDetergent', id: 'cupIneosDetergent', label: 'INEOS Non Bio Laundry Liquid Concentrated (No. 05 Sea Minerals + Wild Jasmine)', aiDesc: 'INEOS Non Bio Laundry Liquid Concentrated (No. 05 Sea Minerals + Wild Jasmine; enzyme-free, plant-based, effective from 20°C; Bristol hard water dose: 40 ml for 4-5 kg, 60 ml for 6-8 kg)' },
+      { key: 'ineosSoftener', id: 'cupIneosSoftener', label: 'INEOS Fabric Conditioner Concentrated (No. 40 Rhubarb + Pomegranate)', aiDesc: 'INEOS Fabric Conditioner Concentrated (No. 40 Rhubarb + Pomegranate; 20-30 ml in softener drawer; NEVER use on towels, robes, or synthetic activewear)' },
+      { key: 'aceColours', id: 'cupAceColours', label: 'ACE Ultra for Colours (Active-Oxygen)', aiDesc: 'ACE Ultra for Colours 1L Active-Oxygen stain & odour remover (active from 20°C, safe on colours & delicates; 100 ml for 4-5 kg or 150 ml for 7 kg+ poured directly into drum on top of laundry, never mixed with detergent in drawer, Pre Wash OFF)' },
+      { key: 'vanishWhite', id: 'cupVanishWhite', label: 'Vanish Oxi Action Crystal White (Powder)', aiDesc: 'Vanish Oxi Action Crystal White powder tub (chlorine-bleach-free whitener & stain remover; WHITES ONLY)' },
+      { key: 'glowhite', id: 'cupGlowhite', label: 'Dr. Beckmann Glowhite Everyday Whitening (Sachets)', aiDesc: 'Dr. Beckmann Glowhite Everyday Whitening pre-dosed sachets (anti-greying whitener from 20°C; WHITES ONLY)' },
+      { key: 'vinegar', id: 'cupVinegar', label: 'Manor Vinegar Distilled Malt Vinegar', aiDesc: 'Manor Vinegar Distilled Malt Vinegar (clear distilled malt vinegar for stripping hard-water or detergent buildup in softener compartment when needed; do not mix directly with oxygen bleach)' },
+      { key: 'bluePods', id: 'cupBluePods', label: '3-Chamber Blue Laundry Pods', aiDesc: '3-Chamber Blue Laundry Pods (unbranded loose pods; drop 1 pod into back of empty drum before loading, Pre Wash OFF)' }
+    ];
 
     const MODEL_CAPS = {
       'gemini-4-neon': { paidOnly: true, levels: ['LOW', 'MEDIUM', 'HIGH', 'XHIGH'], isG4: true },
@@ -1211,8 +1219,13 @@
       model: MODEL_CAPS[localStorage.getItem(LS.model)] ? localStorage.getItem(LS.model) : 'gemini-4-neon',
       thinkingLevel: ['LOW', 'MEDIUM', 'HIGH', 'XHIGH'].includes(localStorage.getItem(LS.thinking)) ? localStorage.getItem(LS.thinking) : 'HIGH',
       cupboard: (() => {
-        try { return JSON.parse(localStorage.getItem(LS.cupboard)) || { pod:'ariel', colourLiquid:false, calgon:false, softener:false, dryerBalls:false }; }
-        catch { return { pod:'ariel', colourLiquid:false, calgon:false, softener:false, dryerBalls:false }; }
+        const defaults = Object.fromEntries(CUPBOARD_ITEMS.map(item => [item.key, true]));
+        try {
+          const saved = JSON.parse(localStorage.getItem(LS.cupboard));
+          return saved && typeof saved === 'object' ? { ...defaults, ...saved } : defaults;
+        } catch {
+          return defaults;
+        }
       })(),
       snap: {
         photoBase64: null,
@@ -1665,20 +1678,20 @@
       document.getElementById('stalePlanBanner').classList.toggle('hidden', !state.snap.planStale);
     }
 
+    function updateCupboardBadge() {
+      const badge = document.getElementById('cupboardCountBadge');
+      if (!badge) return;
+      const count = CUPBOARD_ITEMS.filter(item => !!state.cupboard[item.key]).length;
+      badge.textContent = `${count}/${CUPBOARD_ITEMS.length} Available`;
+      badge.className = `badge ${count > 0 ? 'b-green' : 'b-amber'}`;
+    }
     function saveCupboard() {
       localStorage.setItem(LS.cupboard, JSON.stringify(state.cupboard));
+      updateCupboardBadge();
     }
     function cupboardSummaryText() {
-      const c = state.cupboard;
-      const podDesc = c.pod === 'bold'
-        ? 'Bold All-in-1 Spring Awakening 3-chamber pods (contains built-in softener and optical brighteners)'
-        : 'Ariel All-in-1 / Platinum 3-chamber blue pods (contains optical brighteners; avoid on new black cotton if fade-sensitive)';
-      const have = [podDesc, 'Manor Distilled Malt Vinegar (clear, good for stripping buildup in softener drawer)'];
-      if (c.colourLiquid) have.push('Colour-Safe Liquid Detergent');
-      if (c.calgon) have.push('Calgon Water Softener');
-      if (c.softener) have.push('Fabric Softener');
-      if (c.dryerBalls) have.push('Wool Dryer Balls');
-      return have.join('; ');
+      const have = CUPBOARD_ITEMS.filter(item => !!state.cupboard[item.key]).map(item => item.aiDesc);
+      return have.length ? have.join('; ') : 'No cupboard products currently ticked (recommend basic cycle only).';
     }
 
     async function runStep1Identify(correctionText = '') {
@@ -1867,12 +1880,12 @@ Return ONLY valid JSON:
           itemsIncluded: ['White Cotton Dressing Gown', '3x Bath Towels'],
           weight: 2.9, density: 'heavy', progId: 'cotton', temp: 40, spin: 1000, rinse: true, pre: false, turbo: false, dry: 'Low Temperature',
           cupboardChecklist: [
-            'Drop 1 blue pod into the back of the empty drum first (Pre Wash stays OFF).',
-            'Pour 80 ml Manor Distilled Vinegar into the softener compartment below MAX to soften Bristol hard water buildup.',
+            'Dose 40 ml INEOS Non Bio Laundry Liquid (No. 05) in the main detergent drawer (skip INEOS Fabric Conditioner on towels and robes so terry stays absorbent).',
+            'Pour 80 ml Manor Vinegar Distilled Malt Vinegar into the softener compartment below MAX to soften Bristol hard water buildup.',
             'Remove or knot the robe belt so it does not tangle the towels and trigger UE.',
             'For maximum fluffiness, shake the wet robe and towels loose before drying on Low Temperature (under 3.5 kg limit).'
           ],
-          optionalStoreUpgrades: ['Add 3 to 4 wool dryer balls during drying to lift terry loops and cut dry time.', 'Add a Calgon tablet to bind hard water minerals.']
+          optionalStoreUpgrades: ['Add 3 to 4 wool dryer balls during drying to lift terry loops and cut dry time.']
         }),
         normalizeLoadPlan({
           title: 'Load 2: New Black Robe & Gym Tops (Colour + Synthetic Safe)',
@@ -1880,10 +1893,10 @@ Return ONLY valid JSON:
           weight: 1.5, density: 'standard', progId: 'colour_care', temp: 30, spin: 800, rinse: false, pre: false, turbo: false, dry: 'No',
           cupboardChecklist: [
             'Wash the brand new black robe separately from whites on its first wash to catch excess dark dye.',
-            'Use 1 pod only if needed (note: standard Ariel/Bold pods have optical brighteners that gently fade blacks over time).',
+            'Use 40 ml INEOS Non Bio Laundry Liquid (No. 05) in the drawer, plus 100 ml ACE Ultra for Colours poured directly into the drum on top of the laundry for gym odour removal (Pre Wash OFF, no fabric conditioner).',
             'Keep Dry set to No: gym elastane shrinks and loses stretch in condenser heat, and the black robe keeps its shop plushness best when shaken and air-dried or Low Temp dried alone.'
           ],
-          optionalStoreUpgrades: ['Switch to a Colour-Safe Liquid detergent without optical brighteners to keep the black robe jet-black.']
+          optionalStoreUpgrades: ['Add a colour catcher sheet on the first wash if mixing new darks with mid-tones.']
         })
       ];
       const singleLoad = normalizeLoadPlan({
@@ -1892,7 +1905,7 @@ Return ONLY valid JSON:
         weight: 4.4, density: 'heavy', progId: 'cotton', temp: 30, spin: 1000, rinse: true, pre: false, turbo: true, dry: 'No',
         cupboardChecklist: [
           'Forced down to 30°C and Dry: No to avoid melting gym tops and setting black dye into the white robe.',
-          'Drop 1 pod at the back of the drum before loading; remove both robe belts.',
+          'Use 40 ml INEOS Non Bio Laundry Liquid (No. 05) in the drawer (or 1 of your 3-Chamber Blue Laundry Pods at the back of the empty drum); remove both robe belts.',
           'Air-dry everything afterwards, or pull out the gym tops before running Dry Only on the terry.'
         ],
         optionalStoreUpgrades: ['Add a colour catcher sheet if washing the new black robe with the white robe.']
@@ -1915,7 +1928,7 @@ Return ONLY valid JSON:
         garmentRisks: [
           { item: 'White Cotton Dressing Gown & Cream Towels', severity: 'CRITICAL', risk: 'Washing with the unwashed New Black Cotton Robe risks permanent grey/blue dye transfer on the first wash.' },
           { item: '2x Synthetic Gym Tops', severity: 'CRITICAL', risk: 'Condenser Cupboard heat damages elastane fibres, causes shrinkage, and locks sweat odours into polyester.' },
-          { item: 'New Black Cotton Robe', severity: 'HIGH', risk: 'High heat (60°C or Cupboard dry) strips the soft pile and accelerates fading, especially with optical brightener pods.' }
+          { item: 'New Black Cotton Robe', severity: 'HIGH', risk: 'High heat (60°C or Cupboard dry) strips the soft pile and accelerates fading; keep Vanish Crystal White and Glowhite away from darks.' }
         ]
       };
       state.snap.planView = state.snap.splitMode ? 'split' : 'single';
@@ -2447,26 +2460,17 @@ Return ONLY valid JSON:
         state.snap.splitMode = e.target.checked;
       });
 
-      // Cupboard controls
-      document.querySelectorAll('#podTypeRow .choice-pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.pod === state.cupboard.pod);
-        b.addEventListener('click', () => {
-          state.cupboard.pod = b.dataset.pod;
+      // Cupboard controls (all 7 items pre-ticked by default)
+      CUPBOARD_ITEMS.forEach(({ id, key }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.checked = !!state.cupboard[key];
+        el.addEventListener('change', () => {
+          state.cupboard[key] = el.checked;
           saveCupboard();
-          document.querySelectorAll('#podTypeRow .choice-pill').forEach(x => x.classList.toggle('active', x === b));
         });
       });
-      const extraMap = [
-        ['extraColourLiquid', 'colourLiquid'],
-        ['extraCalgon', 'calgon'],
-        ['extraSoftener', 'softener'],
-        ['extraDryerBalls', 'dryerBalls']
-      ];
-      extraMap.forEach(([id, key]) => {
-        const el = document.getElementById(id);
-        el.checked = !!state.cupboard[key];
-        el.addEventListener('change', () => { state.cupboard[key] = el.checked; saveCupboard(); });
-      });
+      updateCupboardBadge();
 
       // Step 1 & Step 2 actions
       document.getElementById('step1Btn').addEventListener('click', () => runStep1Identify(''));
