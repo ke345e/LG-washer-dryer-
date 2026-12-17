@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bristol Washer" />
+  <title>Bristol Washer · LG W4X5016TBB</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #131a24;
+      --elev: #1b2432;
+      --elev2: #232f42;
+      --border: #283548;
+      --border-light: #364761;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 15px; line-height: 1.45;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 15, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    }
+    .topbar-row {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border-light);
+      display: grid; place-items: center;
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .api-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border-light); background: var(--elev);
+      color: var(--text); flex-shrink: 0;
+    }
+    .api-pill.ok { border-color: rgba(52,211,153,0.45); background: var(--green-soft); color: var(--green); }
+    .api-pill.missing { border-color: rgba(251,191,36,0.5); background: var(--amber-soft); color: var(--amber); }
+
+    /* Tariff Bar */
+    .tariff-bar {
+      max-width: 960px; margin: 8px auto 0;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted);
+    }
+    .tariff-pill {
+      padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tariff-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .tariff-custom {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .tariff-custom input {
+      width: 46px; background: transparent; border: none; outline: none;
+      font-size: 12px; font-weight: 600; color: var(--text); text-align: right;
+    }
+
+    /* Tabs */
+    .tabs-wrap {
+      max-width: 960px; margin: 10px auto 0;
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tabs-wrap::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--elev); border-color: var(--border-light); color: var(--accent);
+    }
+
+    /* Main Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 14px 14px 40px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0 0 6px; font-size: 16px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .card-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .section-label {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light); background: var(--elev);
+      color: var(--text); font-size: 13.5px; font-weight: 600;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: rgba(56, 189, 248, 0.5); color: #fff;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      border-color: rgba(52, 211, 153, 0.5); color: #fff;
+    }
+    .btn-amber { background: var(--amber-soft); border-color: rgba(251,191,36,0.45); color: var(--amber); }
+    .btn-danger { background: var(--red-soft); border-color: rgba(248,113,113,0.45); color: var(--red); }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; }
+    .btn-block { width: 100%; }
+
+    /* Badges & Callouts */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
+    .b-indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid rgba(129,140,248,0.35); }
+    .b-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(52,211,153,0.35); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251,191,36,0.35); }
+    .b-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(248,113,113,0.35); }
+    .b-muted { background: var(--elev); color: var(--muted); border: 1px solid var(--border); }
+
+    .callout {
+      padding: 11px 13px; border-radius: var(--radius-sm);
+      font-size: 13px; margin-bottom: 12px;
+      border: 1px solid var(--border); background: var(--elev);
+    }
+    .callout.warn { background: var(--amber-soft); border-color: rgba(251,191,36,0.4); color: #fde68a; }
+    .callout.danger { background: var(--red-soft); border-color: rgba(248,113,113,0.4); color: #fecaca; }
+    .callout.info { background: var(--accent-soft); border-color: rgba(56,189,248,0.35); color: #bae6fd; }
+    .callout.ok { background: var(--green-soft); border-color: rgba(52,211,153,0.35); color: #a7f3d0; }
+
+    /* Camera & Capture */
+    .capture-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px;
+    }
+    @media (max-width: 520px) {
+      .capture-grid { grid-template-columns: 1fr; }
+    }
+    .viewfinder-box {
+      border-radius: var(--radius-sm); overflow: hidden; background: #000;
+      border: 1.5px solid var(--accent); margin-bottom: 10px;
+    }
+    .viewfinder-status {
+      padding: 7px 11px; font-size: 12px; background: var(--elev); color: var(--accent);
+      border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+    }
+    .viewfinder-box video {
+      width: 100%; max-height: 300px; object-fit: cover; display: block; background: #000;
+    }
+    .viewfinder-bar {
+      display: flex; gap: 8px; padding: 9px; background: var(--elev); flex-wrap: wrap;
+    }
+    .dropzone {
+      border: 1.5px dashed var(--border-light); border-radius: var(--radius-sm);
+      padding: 12px; text-align: center; font-size: 12.5px; color: var(--muted);
+      background: rgba(27, 36, 50, 0.45); margin-bottom: 10px; transition: all 0.15s;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+    .thumb-wrap {
+      position: relative; border-radius: var(--radius-sm); overflow: hidden;
+      background: #070a0f; border: 1px solid var(--border-light);
+      max-height: 250px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .thumb-wrap img { max-width: 100%; max-height: 250px; object-fit: contain; display: block; }
+
+    /* Pills & Grids */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .choice-pill {
+      padding: 8px 11px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600;
+      background: var(--elev); border: 1px solid var(--border); color: var(--muted);
+    }
+    .choice-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .choice-pill:disabled { opacity: 0.32; cursor: not-allowed; text-decoration: line-through; }
+
+    .dry-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    }
+    .dry-btn {
+      padding: 9px 7px; border-radius: var(--radius-sm); text-align: center;
+      background: var(--elev); border: 1px solid var(--border); color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .dry-btn .dry-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .dry-btn .dry-sub { font-size: 10.5px; color: var(--muted); }
+    .dry-btn.active { background: var(--accent-soft); border-color: var(--accent); }
+    .dry-btn.active .dry-name, .dry-btn.active .dry-sub { color: var(--accent); }
+    .dry-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--elev); border: 1px solid var(--border);
+    }
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: #334155; border-radius: 999px; transition: 0.2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--elev); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    .tbl-input {
+      width: 100%; min-width: 70px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 7px; font-size: 12.5px; color: var(--text);
+    }
+    .tbl-input.sm { min-width: 48px; width: 56px; text-align: center; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: var(--elev); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 11px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi-val { font-size: 18px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Phase Bar */
+    .phase-bar {
+      display: flex; height: 18px; border-radius: 999px; overflow: hidden;
+      background: var(--elev); border: 1px solid var(--border); margin: 10px 0 8px;
+    }
+    .phase-seg { height: 100%; transition: width 0.25s ease; }
+    .phase-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--muted); }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+    /* Comparison & Plan Cards */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    @media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-box {
+      background: var(--elev); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 12px;
+    }
+    .risk-item {
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--elev); border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .risk-item.critical { border-color: rgba(248,113,113,0.55); background: rgba(248,113,113,0.09); }
+    .risk-item.high { border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.08); }
+
+    .plan-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .plan-switch { grid-template-columns: 1fr; } }
+    .plan-tab {
+      padding: 11px 12px; border-radius: var(--radius-sm); text-align: left;
+      background: var(--elev); border: 1.5px solid var(--border); color: var(--muted);
+    }
+    .plan-tab.active-split { border-color: var(--green); background: var(--green-soft); color: var(--text); }
+    .plan-tab.active-single { border-color: var(--amber); background: var(--amber-soft); color: var(--text); }
+
+    .settings-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 7px; margin: 10px 0;
+    }
+    .setting-cell {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px;
+    }
+    .setting-cell .s-k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .setting-cell .s-v { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-top: 1px; }
+
+    .checklist { list-style: none; padding: 0; margin: 8px 0 0; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 8px; padding: 6px 0;
+      border-bottom: 1px solid rgba(40,53,72,0.55); font-size: 13px;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; }
+
+    /* Presets */
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .preset-btn {
+      text-align: left; padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--elev); border: 1px solid var(--border); color: var(--text);
+    }
+    .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .preset-btn .p-title { font-size: 13px; font-weight: 700; }
+    .preset-btn .p-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    /* Range Slider */
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    /* LG Panel Replica */
+    .lg-panel {
+      background: linear-gradient(180deg, #1b1e23, #0e1014);
+      border: 2px solid #3c424d; border-radius: 14px; padding: 14px;
+      box-shadow: inset 0 1px 16px rgba(0,0,0,0.7);
+      margin-bottom: 12px;
+    }
+    .lg-panel-grid {
+      display: grid; grid-template-columns: 1.25fr 0.9fr 1.25fr; gap: 12px; align-items: center;
+    }
+    @media (max-width: 680px) {
+      .lg-panel-grid { grid-template-columns: 1fr; }
+    }
+    .led-screen {
+      background: #070a0f; border: 1px solid #263140; border-radius: 10px;
+      padding: 12px 10px; text-align: center;
+    }
+    .led-row { display: flex; justify-content: space-around; align-items: center; gap: 4px; }
+    .led-icon {
+      background: transparent; border: 1px solid transparent; border-radius: 7px;
+      padding: 5px 6px; color: #475569; font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .led-icon.lit { color: #38bdf8; text-shadow: 0 0 8px rgba(56,189,248,0.65); }
+    .led-icon.selected { border-color: var(--accent); background: rgba(56,189,248,0.12); }
+    .led-icon.blink { animation: ledBlink 1.1s infinite; }
+    @keyframes ledBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    .seven-seg {
+      font-family: var(--mono); font-size: 38px; font-weight: 800; letter-spacing: 3px;
+      color: #38bdf8; text-shadow: 0 0 14px rgba(56,189,248,0.75);
+      margin: 10px 0; cursor: pointer;
+    }
+    .col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .led-col {
+      background: #0a0e14; border: 1px solid #232d3b; border-radius: 9px;
+      padding: 8px 6px; text-align: center; cursor: pointer;
+    }
+    .led-col.selected { border-color: var(--accent); }
+    .led-col-val { font-size: 11.5px; color: #475569; padding: 2px 0; font-weight: 700; }
+    .led-col-val.lit { color: #38bdf8; text-shadow: 0 0 8px rgba(56,189,248,0.65); }
+    .led-col-lbl { font-size: 11.5px; color: #cbd5e1; margin-top: 6px; padding-top: 5px; border-top: 1px solid #232d3b; font-weight: 700; }
+
+    .touch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .touch-pad {
+      background: #121720; border: 1px solid #2c3747; border-radius: 9px;
+      padding: 8px 7px; text-align: center; color: #e2e8f0;
+    }
+    .touch-pad.selected { border-color: var(--accent); background: rgba(56,189,248,0.12); }
+    .touch-dot {
+      width: 6px; height: 6px; border-radius: 50%; margin: 0 auto 4px; background: #334155;
+    }
+    .touch-dot.lit { background: #38bdf8; box-shadow: 0 0 7px #38bdf8; }
+    .touch-main { font-size: 12px; font-weight: 700; }
+    .touch-hold { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(4, 7, 12, 0.78); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      width: 100%; max-width: 460px; background: var(--surface);
+      border: 1px solid var(--border-light); border-radius: var(--radius);
+      padding: 18px; max-height: 90dvh; overflow-y: auto;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input {
+      width: 100%; padding: 10px 11px; border-radius: var(--radius-sm);
+      background: var(--bg); border: 1px solid var(--border-light);
+      color: var(--text); font-size: 14px;
+    }
+    .input:focus { outline: none; border-color: var(--accent); }
+    textarea.input { min-height: 68px; resize: vertical; }
+
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .cupboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+    @media (max-width: 500px) { .cupboard-grid { grid-template-columns: 1fr; } }
+    .chk-card {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-size: 12.5px;
+    }
+    .chk-card input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+    details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); padding: 4px 0; }
+    .code-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .code-card {
+      text-align: left; padding: 10px; border-radius: var(--radius-sm);
+      background: var(--elev); border: 1px solid var(--border);
+    }
+    .code-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .code-tag { font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="2" width="18" height="20" rx="3" stroke="#94a3b8" stroke-width="1.8"/>
+            <line x1="3" y1="7" x2="21" y2="7" stroke="#475569" stroke-width="1.4"/>
+            <circle cx="7" cy="4.5" r="1.2" fill="#38bdf8"/>
+            <circle cx="12" cy="14.5" r="5" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M8 15.2C9.5 13.8 11 14 12.5 15C13.8 15.8 15 15.5 16 14.5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Bristol Washer</h1>
+          <p>LG W4X5016TBB · 11kg Wash / 6kg Dry · Tri-Calibrated</p>
+        </div>
+      </div>
+      <button id="openApiModalBtn" class="api-pill missing" type="button">🔑 Set API Key</button>
+    </div>
+
+    <div class="tariff-bar">
+      <span>UK Tariff:</span>
+      <button type="button" class="tariff-pill active" data-tariff="26.3">26.3p (Q4 '26)</button>
+      <button type="button" class="tariff-pill" data-tariff="32.7">32.7p (Jan '27)</button>
+      <label class="tariff-custom">
+        <input id="customTariffInput" type="number" step="0.1" min="5" max="100" value="26.3" aria-label="Custom pence per kWh" />
+        <span>p/kWh</span>
+      </label>
+    </div>
+
+    <nav class="tabs-wrap" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="snap">📸 Snap &amp; Wash</button>
+      <button type="button" class="tab-btn" data-tab="picker">⚡ Smart Picker</button>
+      <button type="button" class="tab-btn" data-tab="sim">🎛️ Simulator</button>
+      <button type="button" class="tab-btn" data-tab="decoder">📖 Decoder</button>
+      <button type="button" class="tab-btn" data-tab="panel">🖥️ Panel &amp; Codes</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: SNAP & WASH ==================== -->
+    <section id="tab-snap" class="tab-panel">
+      <div id="apiMissingBanner" class="callout warn hidden">
+        <strong>Standalone AI Setup:</strong> Add your free Google AI Studio key to analyse floor photos with Gemini Vision. Your key is stored only in this phone's local storage.
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-primary" id="bannerOpenApiBtn">🔑 Add Gemini API Key</button>
+          <button type="button" class="btn btn-sm" id="bannerDemoBtn">🧪 Try Demo Pile First</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Snap &amp; Wash: 2-Step AI Pile Analyser</span>
+          <button type="button" class="badge b-blue" id="activeModelBadge" title="Tap to change model or thinking level">gemini-4-neon · HIGH</button>
+        </div>
+        <p class="card-sub">Spread your laundry on the floor, confirm the detected items first, then generate a garment-safe split or single-load LG W4X5016TBB plan.</p>
+
+        <!-- Hidden native inputs (never display:none for Android Pixel Chrome compatibility) -->
+        <input id="cameraInput" class="sr-only" type="file" accept="image/*" capture="environment" />
+        <input id="galleryInput" class="sr-only" type="file" accept="image/*" />
+
+        <div class="capture-grid">
+          <button type="button" class="btn btn-primary" id="startLiveCamBtn">📸 Live Camera</button>
+          <label for="cameraInput" class="btn">📷 System Camera</label>
+          <label for="galleryInput" class="btn">🖼️ Gallery</label>
+        </div>
+
+        <!-- Inline Live Viewfinder -->
+        <div id="viewfinderBox" class="viewfinder-box hidden">
+          <div class="viewfinder-status">
+            <span id="viewfinderStatusText">Starting rear camera...</span>
+            <button type="button" class="btn btn-sm" id="closeCamBtn">Close</button>
+          </div>
+          <video id="liveVideo" autoplay playsinline muted></video>
+          <div class="viewfinder-bar">
+            <button type="button" class="btn btn-green" id="snapFrameBtn" style="flex:1;">📸 Capture Photo</button>
+            <button type="button" class="btn" id="flipCamBtn">🔄 Flip</button>
+            <button type="button" class="btn hidden" id="retryCamBtn">Retry</button>
+            <label for="cameraInput" class="btn hidden" id="fallbackSysCamLbl">Use System Camera</label>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          Drag &amp; drop a photo here, or paste from clipboard (Ctrl+V / Cmd+V). Auto-resized to 1024px for fast analysis.
+        </div>
+
+        <div id="photoPreviewWrap" class="hidden">
+          <div class="thumb-wrap"><img id="photoPreviewImg" alt="Laundry pile preview" /></div>
+          <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-danger" id="clearPhotoBtn">✕ Clear Photo</button>
+            <span id="photoMetaText" style="font-size:12px; color:var(--muted); align-self:center;"></span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn btn-sm" id="startTextListBtn">✍️ Start from Text List</button>
+          <button type="button" class="btn btn-sm" id="loadDemoPileBtn">🧪 Try Demo Mixed Pile</button>
+        </div>
+
+        <!-- Drying Goal -->
+        <div class="section-label">Drying Goal</div>
+        <div class="pill-row" id="snapDryGoalRow" style="margin-bottom:12px;">
+          <button type="button" class="choice-pill active" data-goal="Cupboard">Cupboard Dry</button>
+          <button type="button" class="choice-pill" data-goal="Iron">Iron (Damp + Airer)</button>
+          <button type="button" class="choice-pill" data-goal="Low Temperature">Low Temp Dry</button>
+          <button type="button" class="choice-pill" data-goal="No">Air Dry Only (Dry: No)</button>
+        </div>
+
+        <!-- Garment Care & Split Suggestions Toggle -->
+        <div class="toggle-row" style="margin-bottom:12px;">
+          <div>
+            <div style="font-size:13.5px; font-weight:700;">🛡️ Garment Care &amp; Split Suggestions</div>
+            <div style="font-size:12px; color:var(--muted);">Flag dye bleed, synthetic heat risks, and dense terry over-drying (you can still ignore the split).</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="splitModeToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Cupboard Products (Matched to user's cupboard photo) -->
+        <div style="padding:11px 12px; border-radius:var(--radius-sm); background:var(--elev); border:1px solid var(--border); margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <strong style="font-size:13px;">🧴 Your Bristol Cupboard (Matched to Photo)</strong>
+            <span class="badge b-green">Default Supplies</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+            Always included: <strong>P&amp;G 3-Chamber Blue Pods</strong> + <strong>Manor Distilled Malt Vinegar</strong>. Store extras stay separated under Optional Store Upgrades unless ticked below.
+          </div>
+          <div class="pill-row" id="podTypeRow" style="margin-bottom:8px;">
+            <button type="button" class="choice-pill active" data-pod="ariel">Pods: Ariel All-in-1 / Platinum</button>
+            <button type="button" class="choice-pill" data-pod="bold">Pods: Bold All-in-1 Spring Awakening</button>
+          </div>
+          <div class="section-label" style="margin-top:8px; margin-bottom:4px;">Optional Extras (Tick if you bought them)</div>
+          <div class="cupboard-grid">
+            <label class="chk-card"><input type="checkbox" id="extraColourLiquid" /> Colour-Safe Liquid</label>
+            <label class="chk-card"><input type="checkbox" id="extraCalgon" /> Calgon / Water Softener</label>
+            <label class="chk-card"><input type="checkbox" id="extraSoftener" /> Fabric Softener</label>
+            <label class="chk-card"><input type="checkbox" id="extraDryerBalls" /> Wool Dryer Balls</label>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="step1Btn">
+          🔍 Step 1: Identify Items in Photo
+        </button>
+        <div id="snapErrorBox" class="callout danger hidden" style="margin-top:10px; margin-bottom:0;"></div>
+      </div>
+
+      <!-- STEP 1 OUTPUT: CONFIRM ITEMS TABLE -->
+      <div id="step1Card" class="card hidden">
+        <div class="card-title">
+          <span>Step 1: Confirm &amp; Edit Detected Items</span>
+          <span class="badge b-blue" id="itemsWeightBadge">0.0 kg total</span>
+        </div>
+        <p class="card-sub">Check every item below before generating wash programmes. Edit inline, delete mistakes, or describe fixes in plain English.</p>
+
+        <div id="itemsDryLimitWarn" class="callout warn hidden"></div>
+
+        <div class="table-wrap" style="margin-bottom:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th style="width:62px;">Qty</th>
+                <th>Fabric &amp; Colour</th>
+                <th style="width:70px;">Est. kg</th>
+                <th>Care / Risk Tag</th>
+                <th style="width:38px;"></th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn btn-sm" id="addItemRowBtn">+ Add Missing Item</button>
+        </div>
+
+        <!-- Free-text AI correction -->
+        <div style="background:var(--elev); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:12px;">
+          <label for="aiCorrectionInput" style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px;">
+            Free-text correction for AI (e.g. "That black robe is brand new 100% cotton, remove gym shorts, add 2 tea towels"):
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="aiCorrectionInput" class="input" style="flex:1; min-width:200px;" type="text" placeholder="Describe missing or wrong items..." />
+            <button type="button" class="btn btn-sm" id="refineItemsBtn">✏️ Update List with AI</button>
+          </div>
+        </div>
+
+        <div id="stalePlanBanner" class="callout warn hidden">
+          Items were edited after your wash plan was generated. Tap Step 2 below to refresh the programmes cleanly.
+        </div>
+
+        <button type="button" class="btn btn-green btn-block" id="step2Btn">
+          ✅ Step 2: Confirm Items &amp; Generate Wash Plan
+        </button>
+      </div>
+
+      <!-- STEP 2 OUTPUT: COMPARISON + PLAN SWITCHER + LOAD CARDS -->
+      <div id="step2Results" class="hidden">
+        <!-- Section 2: 1 Wash vs Multiple Washes Comparison -->
+        <div class="card">
+          <div class="card-title">
+            <span>1 Wash vs Multiple Washes: Time, Cost &amp; Garment Risks</span>
+            <span class="badge b-indigo" id="compSummaryBadge">Comparison</span>
+          </div>
+          <div id="comparisonKpis" class="kpi-grid"></div>
+          <div id="comparisonBenefits" class="compare-grid"></div>
+
+          <div class="section-label" style="margin-top:12px;">🚨 Specific Garment Destruction &amp; Damage Risks (If Washed Together)</div>
+          <div id="garmentRisksList"></div>
+        </div>
+
+        <!-- Section 3: Interactive Plan Switcher -->
+        <div class="card">
+          <div class="card-title">
+            <span>Select Your Course of Action</span>
+          </div>
+          <div class="plan-switch" id="planSwitcher">
+            <button type="button" class="plan-tab active-split" id="chooseSplitBtn">
+              <div style="font-size:13.5px; font-weight:800;" id="chooseSplitTitle">🛡️ Recommended: Split Loads</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;" id="chooseSplitSub">Protects garments &amp; drying balance</div>
+            </button>
+            <button type="button" class="plan-tab" id="chooseSingleBtn">
+              <div style="font-size:13.5px; font-weight:800;">⚡ Ignore Split: Wash All Together (1 Load)</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;" id="chooseSingleSub">Faster single cycle, higher garment risk</div>
+            </button>
+          </div>
+
+          <div id="activePlanCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SMART PICKER ==================== -->
+    <section id="tab-picker" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Smart Load Picker</span>
+          <span class="badge b-green">Tri-Calibrated</span>
+        </div>
+        <p class="card-sub">Pick a common Bristol Washer load, dial in the dry weight and exact ThinQ dry level, and see realistic times and UK costs before you commit.</p>
+
+        <div class="section-label">Quick Presets</div>
+        <div class="preset-grid" id="pickerPresets"></div>
+
+        <div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="section-label" style="margin:0;">Estimated Dry Load Weight</span>
+            <strong style="color:var(--accent); font-size:15px;" id="pickerWeightLabel">4.5 kg</strong>
+          </div>
+          <input type="range" id="pickerWeightSlider" min="0.5" max="11" step="0.1" value="4.5" />
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--dim);">
+            <span>0.5 kg</span><span>3.5 kg (Low Temp max)</span><span>6 kg (Dry max)</span><span>11 kg (Wash max)</span>
+          </div>
+        </div>
+
+        <details style="margin-bottom:12px; background:var(--elev); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 11px;">
+          <summary>⚖️ Dry Weight Reality Check (Eyes usually overestimate bulky loads)</summary>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:8px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:6px;">
+            <div>• King duvet cover: ~0.9 kg</div>
+            <div>• Fitted sheet: ~0.6 kg</div>
+            <div>• Pillowcase: ~0.15 kg</div>
+            <div>• Large bath towel: ~0.6 kg</div>
+            <div>• Cotton dressing gown: ~1.1 kg</div>
+            <div>• T-shirt / gym top: ~0.18 kg</div>
+            <div>• Pair of jeans: ~0.65 kg</div>
+            <div>• Dish cloth / tea towel: ~0.1 kg</div>
+          </div>
+        </details>
+
+        <div class="section-label">Exact ThinQ Dry Level (6 Options)</div>
+        <div class="dry-grid" id="pickerDryGrid" style="margin-bottom:12px;"></div>
+
+        <div id="pickerWarnings"></div>
+
+        <!-- Recommendation Card -->
+        <div style="background:var(--elev); border:1px solid var(--border-light); border-radius:var(--radius); padding:14px; margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:15px;" id="pickerRecTitle">Recommended Setup</strong>
+            <span class="badge b-blue" id="pickerRecProgBadge">Cotton</span>
+          </div>
+          <div class="settings-grid" id="pickerSettingsGrid"></div>
+          <div class="kpi-grid" id="pickerKpis" style="margin-top:10px;"></div>
+          <div id="pickerTips" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></div>
+          <button type="button" class="btn btn-primary btn-block" id="pickerToSimBtn">🎛️ Fine-tune in Cycle Simulator</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CYCLE SIMULATOR ==================== -->
+    <section id="tab-sim" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Live Cycle Simulator</span>
+          <span class="badge b-blue" id="simSenseBadge">AI-Sensed (---)</span>
+        </div>
+        <p class="card-sub">Test all 29 Dial &amp; ThinQ Cloud cycles with real LG W4X5016TBB option locks and tri-calibrated energy math.</p>
+
+        <div class="section-label">One-Tap Verified Bristol Washer Benchmarks</div>
+        <div class="pill-row" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-sm" id="benchWhitesBtn">✓ Whites 30°C (1.11 kWh)</button>
+          <button type="button" class="btn btn-sm" id="benchBeddingBtn">✓ Bedding 40°C (2.26 kWh)</button>
+          <button type="button" class="btn btn-sm" id="benchTowelsBtn">✓ Towels+Robe 60°C (3.86 kWh)</button>
+        </div>
+
+        <div class="field">
+          <label for="simProgSelect">Programme (13 Dial + 16 ThinQ Cloud)</label>
+          <select id="simProgSelect" class="input"></select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:4px;">
+              <span>Load Weight</span>
+              <strong style="color:var(--accent);" id="simWeightVal">4.5 kg</strong>
+            </div>
+            <input type="range" id="simWeightSlider" min="0.5" max="11" step="0.1" value="4.5" />
+          </div>
+          <div>
+            <div class="section-label" style="margin-bottom:5px;">Fabric Density</div>
+            <div class="pill-row" id="simDensityRow">
+              <button type="button" class="choice-pill" data-dens="light">Light Whites</button>
+              <button type="button" class="choice-pill active" data-dens="standard">Standard</button>
+              <button type="button" class="choice-pill" data-dens="heavy">Heavy Terry</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div>
+            <div class="section-label">Temp</div>
+            <div class="pill-row" id="simTempRow"></div>
+          </div>
+          <div>
+            <div class="section-label">Spin (RPM)</div>
+            <div class="pill-row" id="simSpinRow"></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;">
+          <button type="button" class="choice-pill" id="simRinseBtn">Rinse: Normal</button>
+          <button type="button" class="choice-pill" id="simPreWashBtn">Pre Wash: Off</button>
+          <button type="button" class="choice-pill active" id="simTurboBtn">TurboWash: On</button>
+        </div>
+
+        <div class="section-label">Dry Level (Live Time Deltas)</div>
+        <div class="dry-grid" id="simDryGrid" style="margin-bottom:12px;"></div>
+
+        <div id="simWarnings"></div>
+
+        <!-- Output KPIs & Phase Bar -->
+        <div class="kpi-grid" id="simKpis"></div>
+
+        <div class="section-label">Estimated Phase Timeline</div>
+        <div class="phase-bar" id="simPhaseBar"></div>
+        <div class="phase-legend" id="simPhaseLegend"></div>
+
+        <div id="simImpactNote" class="callout info" style="margin-top:12px; margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DECODER & GUIDE ==================== -->
+    <section id="tab-decoder" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title"><span>Verified Bristol Washer Calibration Log</span><span class="badge b-green">3 Real Runs</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Load</th><th>Settings</th><th>Time (Init → Actual)</th><th>Real kWh</th><th>Key Lesson</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Light Whites</strong> (~1.6 kg)</td>
+                <td>Cotton · 30°C · 1200 · Rinse Normal · Cupboard</td>
+                <td>~2h 05m</td>
+                <td><strong>1.11 kWh</strong></td>
+                <td>Light flat loads tumble freely with fast condenser airflow.</td>
+              </tr>
+              <tr>
+                <td><strong>Bedding + Cloths</strong> (~4.5 kg)</td>
+                <td>Cotton · 40°C · 1400 · Rinse+ · Turbo On · Cupboard</td>
+                <td>3h 12m → ~3h 58m</td>
+                <td><strong>2.26 kWh</strong></td>
+                <td>Moisture sensor added ~46m; wash ~0.56 kWh + dry ~1.70 kWh.</td>
+              </tr>
+              <tr>
+                <td><strong>4 Towels + Robe</strong> (~3.8 kg)</td>
+                <td>Cotton · 60°C · 1400 · Rinse+ · Turbo On · Cupboard</td>
+                <td>~3h 30m → 4h 28m</td>
+                <td><strong>3.86 kWh</strong></td>
+                <td>60°C winter water + thick terry seams forced ~1 hr extra heat, flattening loops.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Why the Machine Acts the Way It Does</span></div>
+        <div class="compare-grid">
+          <div class="compare-box">
+            <strong>1. Why <code>---</code> Hides the Timer (and the Peek Trick)</strong>
+            <p style="font-size:12.5px; color:var(--muted); margin:6px 0 0;">
+              There is no static weight scale in the drum. Pressing Start locks the door and rocks the dry drum for 15 to 45 seconds to measure rotational inertia. <strong>No water enters during <code>---</code></strong>: read the timer the second it appears and hit Pause/Power before the water valve clicks if it is too long.
+            </p>
+          </div>
+          <div class="compare-box">
+            <strong>2. Why <code>Cd</code> Locks the Door at 00:00</strong>
+            <p style="font-size:12.5px; color:var(--muted); margin:6px 0 0;">
+              When drying hits <code>00:00</code>, ThinQ pings "finished", then the machine enters <strong>Cool Down (<code>Cd</code>)</strong> anti-crease tumbling for up to 4 hours. Press <strong>Start/Pause</strong> or <strong>Power</strong> to exit <code>Cd</code> and wait up to 2 minutes for the latch to click open.
+            </p>
+          </div>
+          <div class="compare-box">
+            <strong>3. Fixed-Time vs AI-Sensed Cycles</strong>
+            <p style="font-size:12.5px; color:var(--muted); margin:6px 0 0;">
+              <strong>Fixed upfront:</strong> Quick 14, TurboWash 39, Delicates, Wool, Allergy Care, Microplastic Care, Rinse+Spin, Spin Only, Tub Clean.<br/>
+              <strong>AI-Sensed (<code>---</code>):</strong> Cotton, Eco 40-60, Mixed Fabric, Easy Care, AI Wash+Dry, plus <em>any</em> cycle with Sensor Dry enabled.
+            </p>
+          </div>
+          <div class="compare-box">
+            <strong>4. TurboWash 39 + 60m Timed Dry on 5 kg</strong>
+            <p style="font-size:12.5px; color:var(--muted); margin:6px 0 0;">
+              After 1400 RPM, 5 kg still holds ~2.7 L of water. A 60-minute timed dry only removes ~0.7 to 0.9 L. Great if you finish on a drying rack, or wash-then-split (pull out synthetics, dry only the heavier cottons).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>All 6 ThinQ Dry Levels Decoded (Exact App Order)</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ThinQ Option</th><th>What It Targets</th><th>Best For</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>No</strong></td><td>Wash &amp; spin only</td><td>Delicates, activewear, air-drying, or wash-then-split loads.</td></tr>
+              <tr><td><strong>Iron</strong></td><td>Leaves slight dampness</td><td>Fastest dry boost before hanging on an airer; stops over-baking.</td></tr>
+              <tr><td><strong>Cupboard</strong></td><td>Standard dry for everyday cottons</td><td>Bedding and standard loads (max 6 kg). Watch out on mixed thick robes.</td></tr>
+              <tr><td><strong>Extra</strong></td><td>Higher dryness than Cupboard</td><td>Heavy seams, thick jeans, dense bath mats.</td></tr>
+              <tr><td><strong>Cupboard+</strong></td><td>Maximum bone-dry target (EU test mode)</td><td>Full 6 kg Eco 40-60 test runs (~7h 40m). Too harsh for soft towels/robes.</td></tr>
+              <tr><td><strong>Low Temperature</strong></td><td>Gentler heat, max 3.5 kg</td><td>Synthetics, blends, and keeping cotton robes plump without scorching loops.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Search All 29 Dial &amp; ThinQ Cloud Cycles</span></div>
+        <input id="progSearchInput" class="input" type="search" placeholder="Search programmes (e.g. TurboWash, Towels, Bedding, Wool)..." style="margin-bottom:10px;" />
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Programme</th><th>Location</th><th>Timing</th><th>Max kg</th><th>Best Use</th></tr>
+            </thead>
+            <tbody id="progDirBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PANEL & CODES ==================== -->
+    <section id="tab-panel" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Interactive LG W4X5016TBB Front Panel</span>
+          <button type="button" class="btn btn-sm" id="toggleBlinkBtn">✨ Simulate Blinking Stage</button>
+        </div>
+        <p class="card-sub">Tap any icon, the LED display, or any touch pad to inspect both its Tap function and its hidden <code>*Hold 3 seconds</code> shortcut.</p>
+
+        <div class="lg-panel">
+          <div style="text-align:right; font-size:10.5px; color:#94a3b8; margin-bottom:8px;">*Hold 3 seconds</div>
+          <div class="lg-panel-grid">
+            <!-- Left LED Screen -->
+            <div class="led-screen">
+              <div class="led-row" id="panelTopIcons">
+                <button type="button" class="led-icon" data-inspect="up">UP</button>
+                <button type="button" class="led-icon lit" data-inspect="lock">🔒</button>
+                <button type="button" class="led-icon" data-inspect="delay_ic">🕒</button>
+                <button type="button" class="led-icon lit" data-inspect="remote_ic">📲</button>
+                <button type="button" class="led-icon lit" data-inspect="wifi_ic">📶</button>
+              </div>
+              <div class="seven-seg" id="panelSevenSeg" data-inspect="timer" title="Click to inspect timer">3:12</div>
+              <div class="led-row" id="panelBottomIcons">
+                <button type="button" class="led-icon" data-inspect="tub_ic">🌀<span style="font-size:9px;">Tub</span></button>
+                <button type="button" class="led-icon" data-inspect="wash_ic">🫧<span style="font-size:9px;">Wash</span></button>
+                <button type="button" class="led-icon" data-inspect="rinse_ic">💧<span style="font-size:9px;">Rinse</span></button>
+                <button type="button" class="led-icon lit" data-inspect="spin_ic">🌪️<span style="font-size:9px;">Spin</span></button>
+                <button type="button" class="led-icon lit" data-inspect="dry_ic">🔥<span style="font-size:9px;">Dry</span></button>
+              </div>
+            </div>
+
+            <!-- Middle Temp & Spin Columns -->
+            <div class="col-grid">
+              <div class="led-col" data-inspect="temp_col">
+                <div class="led-col-val">95°C</div>
+                <div class="led-col-val">60</div>
+                <div class="led-col-val lit">40</div>
+                <div class="led-col-val">30</div>
+                <div class="led-col-val">20</div>
+                <div class="led-col-lbl">Temp.</div>
+              </div>
+              <div class="led-col" data-inspect="spin_col">
+                <div class="led-col-val lit">1400</div>
+                <div class="led-col-val">1200</div>
+                <div class="led-col-val">1000</div>
+                <div class="led-col-val">800</div>
+                <div class="led-col-val">400</div>
+                <div class="led-col-lbl">Spin</div>
+              </div>
+            </div>
+
+            <!-- Right Touch Pads -->
+            <div class="touch-grid">
+              <button type="button" class="touch-pad" data-inspect="btn_turbo">
+                <div class="touch-dot lit"></div>
+                <div class="touch-main">TurboWash</div>
+                <div class="touch-hold">*Drum Light</div>
+              </button>
+              <button type="button" class="touch-pad" data-inspect="btn_dry">
+                <div class="touch-dot lit"></div>
+                <div class="touch-main">Dry</div>
+                <div class="touch-hold">*Beep On/Off</div>
+              </button>
+              <button type="button" class="touch-pad" data-inspect="btn_pre">
+                <div class="touch-dot"></div>
+                <div class="touch-main">Pre Wash</div>
+                <div class="touch-hold">&nbsp;</div>
+              </button>
+              <button type="button" class="touch-pad" data-inspect="btn_delay">
+                <div class="touch-dot"></div>
+                <div class="touch-main">Delay End</div>
+                <div class="touch-hold">*Child Lock</div>
+              </button>
+              <button type="button" class="touch-pad" data-inspect="btn_rinse">
+                <div class="touch-dot lit"></div>
+                <div class="touch-main">Rinse+</div>
+                <div class="touch-hold">*Tub Clean</div>
+              </button>
+              <button type="button" class="touch-pad" data-inspect="btn_remote">
+                <div class="touch-dot lit"></div>
+                <div class="touch-main">Remote Start</div>
+                <div class="touch-hold">*Wi-Fi</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panelInspector" class="callout info" style="margin-bottom:0;">
+          <strong>Tap any indicator above</strong> to see what it means and its 3-second hold shortcut.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Display &amp; Fault Code Lookup (Tap to Preview on LED)</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input id="codeSearchInput" class="input" style="flex:1; min-width:170px;" type="search" placeholder="Search code (e.g. Cd, UE, OE, dE, tcL)..." />
+          <div class="pill-row" id="codeCatRow">
+            <button type="button" class="choice-pill active" data-cat="all">All (20)</button>
+            <button type="button" class="choice-pill" data-cat="status">Status</button>
+            <button type="button" class="choice-pill" data-cat="diy">DIY Fix</button>
+            <button type="button" class="choice-pill" data-cat="service">Reset / Service</button>
+          </div>
+        </div>
+        <div id="codeDetailBox" class="callout hidden"></div>
+        <div class="code-grid" id="codeGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>LG 60-Second Hard Reset</span></div>
+        <ol style="margin:6px 0 0; padding-left:20px; font-size:13px; color:var(--muted);">
+          <li>Press <strong>Power</strong> to turn the washer off.</li>
+          <li>Unplug it from the wall socket (or flip the fused spur switch off).</li>
+          <li>Press and hold the <strong>Start/Pause</strong> button for 5 seconds to discharge capacitors.</li>
+          <li>Wait <strong>60 seconds</strong>, switch power back on, and retry the cycle.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== API KEY SETTINGS MODAL ==================== -->
+  <div id="apiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 id="apiModalTitle" style="margin:0; font-size:17px;">🔑 Gemini API Settings</h2>
+        <button type="button" class="btn btn-sm" id="closeApiModalBtn">Close</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px;">
+        Your API key is stored <strong>only in this browser's local storage</strong> and sent directly to Google's Gemini API via the <code>x-goog-api-key</code> header. Never commit your key to GitHub.
+      </p>
+      <div class="field">
+        <label for="apiKeyInput">Google AI Studio API Key</label>
+        <input id="apiKeyInput" class="input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key here" />
+      </div>
+      <div class="field">
+        <label for="apiModelSelect">Gemini Model</label>
+        <select id="apiModelSelect" class="input">
+          <option value="gemini-4-neon">gemini-4-neon (Gemini 4 Neon · Paid API tier)</option>
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gemini 4 Hydrogen · Fast, free tier)</option>
+          <option value="gemini-4-carbon">gemini-4-carbon (Gemini 4 Carbon · Paid API tier)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (Fast vision, free tier)</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Lightweight fallback, free tier)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="apiThinkingSelect">Thinking Level</label>
+        <select id="apiThinkingSelect" class="input">
+          <option value="HIGH">High (Recommended, default for Neon &amp; Hydrogen)</option>
+          <option value="XHIGH">Extra High / XHIGH (Deepest reasoning · Neon &amp; Hydrogen)</option>
+          <option value="MEDIUM">Medium (Balanced speed &amp; cost)</option>
+          <option value="LOW">Low (Fastest, fewest thinking tokens)</option>
+        </select>
+        <div id="apiModelTierNote" style="font-size:11.5px; color:var(--muted); margin-top:5px;"></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-primary" id="saveApiBtn" style="flex:1;">Save Key</button>
+        <button type="button" class="btn" id="testApiBtn">Test Connection</button>
+        <button type="button" class="btn btn-danger" id="clearApiBtn">Clear</button>
+      </div>
+      <div id="apiTestStatus" class="callout hidden" style="margin-bottom:0;"></div>
+      <div style="margin-top:12px; font-size:12px; color:var(--muted);">
+        Need a key? Open <code>aistudio.google.com/apikey</code>, create a free key, and set its restriction to <strong>Gemini API only</strong>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ==================== STORAGE & GLOBAL STATE ====================
+    const LS = {
+      key: 'bw_api_key',
+      model: 'bw_model',
+      thinking: 'bw_thinking',
+      tariff: 'bw_tariff',
+      cupboard: 'bw_cupboard'
+    };
+
+    const MODEL_CAPS = {
+      'gemini-4-neon': { paidOnly: true, levels: ['LOW', 'MEDIUM', 'HIGH', 'XHIGH'], isG4: true },
+      'gemini-4-hydrogen': { paidOnly: false, levels: ['LOW', 'MEDIUM', 'HIGH', 'XHIGH'], isG4: true },
+      'gemini-4-carbon': { paidOnly: true, levels: ['LOW', 'MEDIUM', 'HIGH'], isG4: true },
+      'gemini-3.8-flash': { paidOnly: false, levels: ['LOW', 'MEDIUM', 'HIGH'], isG4: false },
+      'gemini-3.5-flash-lite': { paidOnly: false, levels: ['LOW', 'MEDIUM', 'HIGH'], isG4: false }
+    };
+
+    const DRY_OPTIONS = [
+      { id: 'No', label: 'No', sub: 'Wash only' },
+      { id: 'Iron', label: 'Iron', sub: 'Damp + airer' },
+      { id: 'Cupboard', label: 'Cupboard', sub: 'Everyday dry' },
+      { id: 'Extra', label: 'Extra', sub: 'Thick seams' },
+      { id: 'Cupboard+', label: 'Cupboard+', sub: 'Max bone-dry' },
+      { id: 'Low Temperature', label: 'Low Temp', sub: 'Max 3.5 kg' }
+    ];
+
+    const PROGRAMMES = [
+      // 13 Physical Dial
+      { id:'cotton', name:'Cotton', loc:'Dial', fixed:false, maxKg:11, temps:[0,20,30,40,60,95], spins:[0,400,800,1000,1200,1400], defTemp:40, defSpin:1400, turbo:true, pre:true, canDry:true, use:'Everyday cottons, bedding, towels, mixed durable loads.' },
+      { id:'eco4060', name:'Eco 40-60', loc:'Dial', fixed:false, maxKg:11, temps:[40], spins:[0,400,800,1000,1200,1400], defTemp:40, defSpin:1400, turbo:false, pre:false, canDry:true, use:'Lowest wash electricity; slow soak. Max 6 kg if drying.' },
+      { id:'turbowash39', name:'TurboWash 39', loc:'Dial', fixed:true, maxKg:5, temps:[0,20,30,40,60], spins:[0,400,800,1000,1200,1400], defTemp:40, defSpin:1400, turbo:true, pre:false, canDry:true, use:'Best fixed-time wash for up to 5 kg in ~39 mins.' },
+      { id:'mixed', name:'Mixed Fabric', loc:'Dial', fixed:false, maxKg:4, temps:[0,20,30,40,60], spins:[0,400,800,1000,1200,1400], defTemp:40, defSpin:1400, turbo:true, pre:true, canDry:true, use:'Everyday mix of cottons and synthetics up to 4 kg.' },
+      { id:'easycare', name:'Easy Care', loc:'Dial', fixed:false, maxKg:4, temps:[0,20,30,40,60], spins:[0,400,800,1000,1200,1400], defTemp:40, defSpin:1200, turbo:true, pre:true, canDry:true, use:'Synthetics and shirts that should not crease.' },
+      { id:'allergy', name:'Allergy Care (Steam)', loc:'Dial', fixed:true, maxKg:4, temps:[60], spins:[0,400,800,1000,1200,1400], defTemp:60, defSpin:1400, turbo:false, pre:false, canDry:true, use:'60°C + steam sanitising for allergens and baby items.' },
+      { id:'quick14', name:'Quick 14', loc:'Dial', fixed:true, maxKg:2, temps:[20,30,40], spins:[0,400,800,1000,1200,1400], defTemp:20, defSpin:1200, turbo:false, pre:false, canDry:false, use:'Lightly worn small loads (max 2 kg) in 14 mins.' },
+      { id:'delicates', name:'Delicates', loc:'Dial', fixed:true, maxKg:3, temps:[0,20,30,40], spins:[0,400,800], defTemp:30, defSpin:800, turbo:false, pre:false, canDry:false, use:'Lingerie, sheer, fragile items with gentle spin.' },
+      { id:'wool', name:'Hand / Wool', loc:'Dial', fixed:true, maxKg:2, temps:[0,20,30,40], spins:[0,400,800], defTemp:30, defSpin:800, turbo:false, pre:false, canDry:false, use:'Machine-washable wool and knitwear.' },
+      { id:'microplastic', name:'Microplastic Care', loc:'Dial', fixed:true, maxKg:3, temps:[0,20,30,40], spins:[0,400,800,1000], defTemp:30, defSpin:800, turbo:false, pre:false, canDry:false, use:'Low-friction swing motion to reduce synthetic fibre shedding.' },
+      { id:'wash_dry', name:'Wash+Dry (6kg)', loc:'Dial', fixed:false, maxKg:6, temps:[0,20,30,40,60], spins:[1000,1200,1400], defTemp:40, defSpin:1400, turbo:true, pre:false, canDry:true, use:'Combined wash and dry up to 6 kg without unloading.' },
+      { id:'dry_only', name:'Dry Only', loc:'Dial', fixed:false, maxKg:6, temps:[0], spins:[0], defTemp:0, defSpin:1400, turbo:false, pre:false, canDry:true, use:'Condenser drying only (ideal after shaking out wet towels or robes).' },
+      { id:'tubclean', name:'Tub Clean', loc:'Dial', fixed:true, maxKg:0, temps:[60], spins:[800], defTemp:60, defSpin:800, turbo:false, pre:false, canDry:false, use:'Empty drum maintenance cycle (triggered by tcL reminder).' },
+      // 16 ThinQ Cloud Cycles
+      { id:'ai_wash_dry', name:'AI Wash+Dry', loc:'ThinQ Cloud', fixed:false, maxKg:6, temps:[30,40,60], spins:[1000,1200,1400], defTemp:40, defSpin:1400, turbo:false, pre:false, canDry:true, use:'Auto-senses fabric softness and weight for full wash+dry (often 5.5 to 7.5 hrs).' },
+      { id:'ai_wash', name:'AI Wash', loc:'ThinQ Cloud', fixed:false, maxKg:6, temps:[20,30,40,60], spins:[800,1000,1200,1400], defTemp:40, defSpin:1400, turbo:true, pre:false, canDry:true, use:'AI Direct Drive motion selection for mixed everyday loads.' },
+      { id:'towels', name:'Towels', loc:'ThinQ Cloud', fixed:false, maxKg:4, temps:[30,40,60], spins:[800,1000,1200,1400], defTemp:60, defSpin:1400, turbo:false, pre:true, canDry:true, use:'Extra water and rinsing tailored for bath and hand towels.' },
+      { id:'bedsheets', name:'Bed Sheets', loc:'ThinQ Cloud', fixed:false, maxKg:4, temps:[20,30,40,60], spins:[800,1000,1200], defTemp:40, defSpin:1000, turbo:false, pre:false, canDry:true, use:'Sheets and throws with tangle reduction.' },
+      { id:'duvet', name:'Duvet', loc:'ThinQ Cloud', fixed:false, maxKg:3, temps:[0,20,30,40], spins:[400,800,1000], defTemp:40, defSpin:1000, turbo:false, pre:false, canDry:false, use:'Single bulky blanket or duvet (wash one at a time).' },
+      { id:'baby_steam', name:'Baby Steam Care', loc:'ThinQ Cloud', fixed:false, maxKg:4, temps:[40,60], spins:[800,1000,1200,1400], defTemp:60, defSpin:1200, turbo:false, pre:false, canDry:true, use:'Steam-assisted food stain removal on baby clothes.' },
+      { id:'sportswear', name:'Activewear', loc:'ThinQ Cloud', fixed:false, maxKg:3, temps:[0,20,30,40], spins:[400,800,1000], defTemp:30, defSpin:800, turbo:false, pre:false, canDry:false, use:'Technical sports fabrics and moisture-wicking gym kit.' },
+      { id:'colour_care', name:'Colour Care', loc:'ThinQ Cloud', fixed:false, maxKg:4, temps:[0,20,30,40], spins:[400,800,1000,1200], defTemp:30, defSpin:1000, turbo:false, pre:false, canDry:true, use:'Gentle low-temp wash to reduce colour fade on darks.' },
+      { id:'cold_wash', name:'Cold Wash', loc:'ThinQ Cloud', fixed:false, maxKg:4, temps:[0], spins:[400,800,1000,1200,1400], defTemp:0, defSpin:1200, turbo:false, pre:false, canDry:true, use:'Lightly soiled loads washed with unheated mains water.' },
+      { id:'silent_wash', name:'Silent Wash', loc:'ThinQ Cloud', fixed:false, maxKg:5, temps:[0,20,30,40,60], spins:[400,800,1000], defTemp:40, defSpin:800, turbo:false, pre:false, canDry:false, use:'Reduced spin speed and vibration for night-time washes.' },
+      { id:'down_jacket', name:'Down Jacket', loc:'ThinQ Cloud', fixed:false, maxKg:2, temps:[0,20,30], spins:[400,800], defTemp:30, defSpin:800, turbo:false, pre:false, canDry:false, use:'Preserves loft in feather and down outerwear.' },
+      { id:'rainy_days', name:'Rainy Days', loc:'ThinQ Cloud', fixed:false, maxKg:3, temps:[20,30,40], spins:[800,1000,1200], defTemp:30, defSpin:1200, turbo:false, pre:false, canDry:true, use:'Refreshes rain-dampened everyday clothes (no waterproof coats).' },
+      { id:'sleeve_collars', name:'Sleeve Hems & Collars', loc:'ThinQ Cloud', fixed:false, maxKg:3, temps:[60], spins:[800,1000,1200], defTemp:60, defSpin:1200, turbo:false, pre:true, canDry:true, use:'Targeted 60°C stain removal for shirt collars and cuffs.' },
+      { id:'cotton_dry', name:'Cotton Dry', loc:'ThinQ Cloud', fixed:false, maxKg:6, temps:[0], spins:[0], defTemp:0, defSpin:1400, turbo:false, pre:false, canDry:true, use:'Dry-only cycle for cotton or linen items.' },
+      { id:'easycare_dry', name:'Easy Care Dry', loc:'ThinQ Cloud', fixed:false, maxKg:3.5, temps:[0], spins:[0], defTemp:0, defSpin:1200, turbo:false, pre:false, canDry:true, use:'Lower-heat dry-only cycle for synthetics.' },
+      { id:'rinse_spin', name:'Rinse+Spin', loc:'ThinQ Cloud', fixed:true, maxKg:11, temps:[0], spins:[400,800,1000,1200,1400], defTemp:0, defSpin:1400, turbo:false, pre:false, canDry:false, use:'Extra rinse and spin (~18 mins fixed).' },
+      { id:'spin_only', name:'Spin Only', loc:'ThinQ Cloud', fixed:true, maxKg:11, temps:[0], spins:[400,800,1000,1200,1400], defTemp:0, defSpin:1400, turbo:false, pre:false, canDry:false, use:'Drain and spin only (~12 mins fixed).' }
+    ];
+
+    const PRESETS = [
+      { id:'bedding', title:'Bedding + Dish Cloths + Bits', meta:'4.5 kg · Verified 2.26 kWh', prog:'cotton', weight:4.5, density:'standard', temp:40, spin:1400, rinse:true, pre:false, turbo:true, dry:'Cupboard',
+        tips:'Button duvet covers shut so small cloths do not ball up inside. Verified on your Bristol Washer: 03:12 initial readout (~3h 58m actual), 2.26 kWh.' },
+      { id:'towels_robe', title:'4 Bath Towels + Cotton Robe', meta:'3.8 kg · Verified 3.86 kWh', prog:'cotton', weight:3.8, density:'heavy', temp:60, spin:1400, rinse:true, pre:false, turbo:true, dry:'Cupboard',
+        tips:'Verified at 3.86 kWh (4h 28m actual). For plumper towels next time, wash first, shake wet terry loose, and Dry Only on Iron or Low Temp with dryer balls.' },
+      { id:'whites', title:'Light Whites Refresh', meta:'1.6 kg · Verified 1.11 kWh', prog:'cotton', weight:1.6, density:'light', temp:30, spin:1200, rinse:false, pre:false, turbo:false, dry:'Cupboard',
+        tips:'Verified on your Bristol Washer at 1.11 kWh. Light loads under 2 kg tumble freely and dry far more efficiently than dense loads.' },
+      { id:'robe_recovery', title:'Soft & Plump Cotton Robe', meta:'1.2 kg · Loft Recovery', prog:'cotton', weight:1.2, density:'heavy', temp:30, spin:800, rinse:false, pre:false, turbo:false, dry:'Low Temperature',
+        tips:'Wash alone at 30°C and 800 RPM so loops do not crush flat. Whip and snap the wet robe before drying on Low Temperature with wool dryer balls.' },
+      { id:'mixed5kg', title:'5 kg Mixed Everyday Clothes', meta:'5.0 kg · TurboWash 39', prog:'turbowash39', weight:5.0, density:'standard', temp:40, spin:1400, rinse:false, pre:false, turbo:true, dry:'No',
+        tips:'Guaranteed 39 min fixed wash. Pull out thin synthetics to air-dry, then run Dry Only on just the heavier cottons for best speed and fabric life.' },
+      { id:'gym', title:'Gym & Synthetic Activewear', meta:'2.5 kg · Air Dry', prog:'sportswear', weight:2.5, density:'light', temp:30, spin:800, rinse:true, pre:false, turbo:false, dry:'No',
+        tips:'Never use high heat or fabric softener on technical elastane. Comes off 800 to 1000 RPM almost dry.' },
+      { id:'baby', title:'Baby & Allergy Sanitise', meta:'3.0 kg · 60°C Steam', prog:'allergy', weight:3.0, density:'standard', temp:60, spin:1400, rinse:true, pre:false, turbo:false, dry:'Low Temperature',
+        tips:'Fixed 60°C steam profile removes allergens and food stains. Low Temperature dry protects prints and elastic.' }
+    ];
+
+    const PANEL_INFO = {
+      up: { title:'UP Content Update Icon', body:'Lights up when LG releases a new ThinQ UP Appliance software feature. Open the ThinQ app to install it.' },
+      lock: { title:'Door Lock Indicator (Currently Lit)', body:'Door is locked while running, when water is in the tub, when drum temperature is hot, or while Cd Cool Down is active.' },
+      delay_ic: { title:'Delay End Active', body:'Indicates a delayed finish timer (3 to 19 hours) is armed. Sets when the cycle finishes, not when it starts.' },
+      remote_ic: { title:'Remote Start Enabled', body:'Confirms ThinQ app control is active. Drops automatically when the cycle hits 00:00.' },
+      wifi_ic: { title:'Wi-Fi Connected', body:'Machine is connected to your home network and reporting kWh data to ThinQ.' },
+      timer: { title:'7-Segment Timer & Status Display', body:'Shows remaining time (e.g. 3:12), --- during dry inertial load sensing, Cd during post-dry cool down, CL for Child Lock, or fault codes.' },
+      tub_ic: { title:'Tub Clean Stage Icon', body:'Lights up only when the empty drum cleaning maintenance programme is active.' },
+      wash_ic: { title:'Wash Stage Icon', body:'Blinks while washing, steady lit when queued, off once complete.' },
+      rinse_ic: { title:'Rinse Stage Icon', body:'Blinks while rinsing, steady lit when queued, off once complete.' },
+      spin_ic: { title:'Spin Stage Icon', body:'Blinks while spinning, steady lit when queued, off once complete.' },
+      dry_ic: { title:'Dry Stage Icon', body:'Blinks during condenser drying, steady lit when queued, off if Dry is set to No.' },
+      temp_col: { title:'Temp. Column (20 / 30 / 40 / 60 / 95°C)', body:'Tap Temp. to step through allowed temperatures for the selected cycle. All lights off = Cold unheated mains water.' },
+      spin_col: { title:'Spin Column (400 to 1400 RPM)', body:'Tap Spin to adjust extraction speed. All lights off = No Spin. Higher spin slashes condenser drying energy, while 800 RPM keeps cotton robes plumper.' },
+      btn_turbo: { title:'TurboWash / *Hold 3s: Drum Light', body:'Tap: Enables 360° spray jets to shorten wash time. Hold 3 seconds: Toggles the internal drum LED light (auto-off after ~4 mins).' },
+      btn_dry: { title:'Dry / *Hold 3s: Beep On/Off', body:'Tap: Cycles through Dry modes (Iron, Cupboard, Extra, Cupboard+, Low Temp; or Timed Dry in Dry-Only mode). Hold 3 seconds: Mutes or unmutes button beeps and end chime.' },
+      btn_pre: { title:'Pre Wash', body:'Tap: Adds a short pre-wash for heavy mud or stains. Keep OFF when using detergent pods in the drum, otherwise the pod dissolves and drains before the main wash.' },
+      btn_delay: { title:'Delay End / *Hold 3s: Child Lock', body:'Tap: Sets hours until finish (3 to 19 hrs). Hold 3 seconds: Activates or disables Child Lock (CL alternates on display; locks all buttons except Power).' },
+      btn_rinse: { title:'Rinse+ / *Hold 3s: Tub Clean', body:'Tap: Adds one extra rinse cycle. Hold 3 seconds: Selects the empty Tub Clean maintenance cycle.' },
+      btn_remote: { title:'Remote Start / *Hold 3s: Wi-Fi', body:'Tap: Locks door and hands control to the ThinQ app. Hold 3 seconds: Puts machine into Wi-Fi pairing mode.' }
+    };
+
+    const FAULT_CODES = [
+      { code:'---', cat:'status', title:'AI Load Sensing', desc:'Normal dry tumble for 15 to 45s to measure load inertia before calculating cycle time. No water enters yet.' },
+      { code:'Cd', cat:'status', title:'Cool Down (Anti-Crease)', desc:'Normal post-dry holding mode (up to 4 hrs). Press Start/Pause or Power to cancel, wait up to 2 mins for door click.' },
+      { code:'CL', cat:'status', title:'Child Lock Active', desc:'Control panel is locked. Hold Delay End (*Child Lock) for 3 seconds to unlock.' },
+      { code:'tcL', cat:'status', title:'Tub Clean Reminder', desc:'Run an empty Tub Clean cycle (hold Rinse+ for 3s) to clear lint and detergent buildup.' },
+      { code:'Sud', cat:'status', title:'Excess Suds Detected', desc:'Machine paused to dissolve excess foam and added a rinse. Use 1 pod max on light loads.' },
+      { code:'UE', cat:'diy', title:'Unbalanced Load', desc:'Heavy single item (robe/duvet) clumped on one side. Pause, untangle/redistribute items, add a towel if needed, retry Spin.' },
+      { code:'OE', cat:'diy', title:'Drainage Error', desc:'Water not draining. Clean the lower-left front coin/pump filter and check the drain hose for kinks.' },
+      { code:'IE', cat:'diy', title:'Water Inlet Error', desc:'Not filling fast enough. Check cold tap is fully open, inlet hose is not kinked, and mesh inlet filter is clean.' },
+      { code:'dE', cat:'diy', title:'Door Open / Latch Error', desc:'Door not closed properly or fabric pinched in gasket. Firmly shut door and press Start.' },
+      { code:'dE1', cat:'diy', title:'Door Lock Latch Fault', desc:'Door cannot lock. Push door firmly, clear gasket obstructions, or run 60-second hard reset.' },
+      { code:'dE2', cat:'diy', title:'Door Unlock Fault', desc:'Safety switch failed to engage. Power off for 60s and check door latch alignment.' },
+      { code:'LE', cat:'diy', title:'Motor Locked / Overloaded', desc:'Drum overloaded or jammed. Remove some items, let motor cool 20 mins, run 60s hard reset.' },
+      { code:'FF', cat:'diy', title:'Frozen Hose / Pump', desc:'Cold weather freeze in supply or drain lines. Thaw hoses gently with warm towels.' },
+      { code:'PF', cat:'diy', title:'Power Failure', desc:'Mains power interrupted mid-cycle. Press Start to resume.' },
+      { code:'dHE', cat:'service', title:'Dryer Heater Error', desc:'Dryer heater or thermistor fault (sometimes lint blockage in condenser duct). Try 60s reset; service if recurring.' },
+      { code:'tE', cat:'service', title:'Water Temp Sensor Error', desc:'NTC temperature sensor out of range. Power off 60s; requires engineer if persistent.' },
+      { code:'AE', cat:'service', title:'Internal Water Leak', desc:'Flood sensor in base tray triggered. Turn off mains & water tap; check hoses or call LG support.' },
+      { code:'FE', cat:'service', title:'Water Overfill Error', desc:'Inlet valve stuck open. Shut off cold water supply tap immediately and call service.' },
+      { code:'PE', cat:'service', title:'Water Level Sensor Error', desc:'Pressure switch fault. Try 60-second hard reset; call service if it returns.' },
+      { code:'CE', cat:'service', title:'Motor Overcurrent Error', desc:'Drive board current overload. Unplug 60s and test with an empty Spin Only cycle.' }
+    ];
+
+    const state = {
+      tariffPence: parseFloat(localStorage.getItem(LS.tariff)) || 26.3,
+      apiKey: localStorage.getItem(LS.key) || '',
+      model: MODEL_CAPS[localStorage.getItem(LS.model)] ? localStorage.getItem(LS.model) : 'gemini-4-neon',
+      thinkingLevel: ['LOW', 'MEDIUM', 'HIGH', 'XHIGH'].includes(localStorage.getItem(LS.thinking)) ? localStorage.getItem(LS.thinking) : 'HIGH',
+      cupboard: (() => {
+        try { return JSON.parse(localStorage.getItem(LS.cupboard)) || { pod:'ariel', colourLiquid:false, calgon:false, softener:false, dryerBalls:false }; }
+        catch { return { pod:'ariel', colourLiquid:false, calgon:false, softener:false, dryerBalls:false }; }
+      })(),
+      snap: {
+        photoBase64: null,
+        photoMime: 'image/jpeg',
+        dryGoal: 'Cupboard',
+        splitMode: true,
+        items: [],
+        planData: null,
+        planView: 'split',
+        planStale: false,
+        stream: null,
+        facingMode: 'environment'
+      },
+      picker: {
+        presetId: 'bedding',
+        weight: 4.5,
+        dry: 'Cupboard'
+      },
+      sim: {
+        prog: 'cotton',
+        weight: 4.5,
+        density: 'standard',
+        temp: 40,
+        spin: 1400,
+        rinse: true,
+        pre: false,
+        turbo: true,
+        dry: 'Cupboard'
+      },
+      panelBlink: false,
+      codeCat: 'all'
+    };
+
+    // ==================== TRI-BENCHMARK PHYSICS ENGINE ====================
+    function estimateCycle(cfg) {
+      const progId = cfg.prog || 'cotton';
+      const weight = Math.max(0.5, Math.min(11, Number(cfg.weight) || 3.5));
+      const density = cfg.density || 'standard';
+      const temp = Number(cfg.temp) || 0;
+      const spin = Number(cfg.spin) || 0;
+      const rinsePlus = !!cfg.rinse;
+      const preWash = !!cfg.pre;
+      const turboWash = !!cfg.turbo;
+      const dry = cfg.dry || 'No';
+
+      const baseMap = {
+        cotton:58, eco4060:142, ai_wash_dry:74, wash_dry:64, turbowash39:39, quick14:14,
+        mixed:58, easycare:64, allergy:122, delicates:44, wool:38, sportswear:52,
+        duvet:82, tubclean:85, rinse_spin:18, spin_only:12, towels:72, bedsheets:68,
+        baby_steam:115, silent_wash:86, cold_wash:56, colour_care:62, down_jacket:66,
+        rainy_days:48, sleeve_collars:88, microplastic:60, cotton_dry:0, easycare_dry:0, dry_only:0, ai_wash:68
+      };
+      const baseWashMin = baseMap[progId] ?? 62;
+      const isDryOnly = ['cotton_dry','easycare_dry','dry_only'].includes(progId);
+      const isUtility = ['rinse_spin','spin_only','tubclean'].includes(progId);
+      const progObj = PROGRAMMES.find(p => p.id === progId) || PROGRAMMES[0];
+      const isFixed = progObj.fixed && dry === 'No';
+
+      let senseMin = 0, washMin = 0, rinseMin = 0, spinMin = 0, washKwh = 0, washWater = 0;
+
+      if (!isDryOnly) {
+        senseMin = progObj.fixed ? 0 : 2;
+        if (isUtility) {
+          if (progId === 'spin_only') { spinMin = 12; washKwh = 0.06; }
+          else if (progId === 'rinse_spin') { rinseMin = 10; spinMin = 8; washKwh = 0.09; washWater = 22; }
+          else { washMin = 68; rinseMin = 12; spinMin = 5; washKwh = 1.15; washWater = 48; }
+        } else {
+          const wtFactor = progObj.fixed ? 0 : Math.max(0, (weight - 2.0) * 4.8);
+          const tempMinMap = {0:0, 20:4, 30:10, 40:16, 60:29, 95:52};
+          const tempMin = tempMinMap[temp] ?? 16;
+          washMin = baseWashMin * 0.52 + wtFactor + tempMin + (preWash ? 18 : 0);
+          rinseMin = 15 + (rinsePlus ? 9 : 0);
+          spinMin = spin === 0 ? 0 : (spin <= 800 ? 9 : (spin <= 1200 ? 12 : 14));
+
+          if (turboWash && progId !== 'turbowash39' && progId !== 'quick14') {
+            washMin = Math.max(22, washMin * 0.65);
+            rinseMin = Math.max(11, rinseMin * 0.80);
+          }
+          if (progId === 'turbowash39') {
+            washMin = 21 + (temp >= 60 ? 4 : 0);
+            rinseMin = 10 + (rinsePlus ? 8 : 0);
+            spinMin = 8;
+          } else if (progId === 'quick14') {
+            washMin = 6 + (temp >= 30 ? 4 : 0) + (temp >= 40 ? 6 : 0);
+            rinseMin = 4 + (rinsePlus ? 7 : 0);
+            spinMin = 4;
+          }
+
+          const heatedL = 7.5 + weight * 1.15 + (density === 'heavy' ? 1.8 : (density === 'light' ? -1.0 : 0));
+          const effTemp = progId === 'eco4060' ? Math.min(temp, 34) : temp;
+          const deltaT = Math.max(0, effTemp - 10);
+          const heatKwh = heatedL * 0.001163 * deltaT * 1.10;
+          const motorKwh = 0.07 + (washMin + rinseMin + spinMin) * 0.0013;
+          washKwh = heatKwh + motorKwh;
+          if (turboWash && progId !== 'turbowash39' && progId !== 'quick14') washKwh *= 0.85;
+          if (preWash) washKwh += 0.14;
+          if (progId === 'allergy' || progId === 'baby_steam') washKwh += 0.35;
+
+          washWater = 22 + weight * 4.2 + (rinsePlus ? 11 : 0) + (preWash ? 10 : 0);
+          if (turboWash) washWater *= 0.88;
+        }
+      }
+
+      let dryInitMin = 0, dryActualMin = 0, coolMin = 0, dryKwh = 0, dryWater = 0;
+      if (dry !== 'No' && (progObj.canDry || isDryOnly)) {
+        const spinMultMap = {0:1.52, 400:1.36, 800:1.20, 1000:1.10, 1200:1.05, 1400:1.00};
+        const spinMult = isDryOnly ? 1.0 : (spinMultMap[spin] ?? 1.0);
+        const levelMultMap = { 'Iron':0.68, 'Cupboard':1.00, 'Extra':1.16, 'Cupboard+':1.28, 'Low Temperature':1.22 };
+        const levelMult = levelMultMap[dry] ?? 1.0;
+
+        let baseDryInit = (24 + weight * 21.0) * levelMult * spinMult;
+        if (density === 'heavy') baseDryInit *= 1.24;
+        else if (density === 'light') baseDryInit *= 0.90;
+
+        let driftMult = density === 'light' ? 1.00 : (density === 'heavy' ? 1.43 : 1.37);
+        if (dry === 'Iron') driftMult = 1.06;
+        if (progId === 'eco4060') driftMult = 1.42;
+
+        dryInitMin = Math.max(25, Math.round(baseDryInit));
+        dryActualMin = Math.max(25, Math.round(baseDryInit * driftMult));
+        coolMin = 15;
+
+        const heatedMin = Math.max(15, dryActualMin - coolMin);
+        // Calibrated directly against 1.11 kWh (light), 2.26 kWh (standard), 3.86 kWh (heavy)
+        let kwRate = density === 'light' ? 1.13 : (density === 'heavy' ? 1.06 : 0.70);
+        if (dry === 'Low Temperature' || progId === 'eco4060') kwRate *= 0.84;
+        else if (dry === 'Extra' || dry === 'Cupboard+') kwRate *= 1.06;
+        else if (dry === 'Iron') kwRate *= 0.94;
+
+        dryKwh = (heatedMin / 60) * kwRate;
+        dryWater = (dryActualMin / 60) * 14.5;
+      }
+
+      const initMin = Math.round(senseMin + washMin + rinseMin + spinMin + dryInitMin);
+      const actualMin = Math.round(senseMin + washMin + rinseMin + spinMin + dryActualMin);
+      const totalKwh = +(washKwh + dryKwh).toFixed(2);
+      const costGBP = +(totalKwh * (state.tariffPence / 100)).toFixed(2);
+      const waterL = Math.round(washWater + dryWater);
+
+      return {
+        isFixed,
+        senseMin: Math.round(senseMin),
+        washMin: Math.round(washMin),
+        rinseMin: Math.round(rinseMin),
+        spinMin: Math.round(spinMin),
+        dryHeatedMin: Math.max(0, Math.round(dryActualMin - coolMin)),
+        coolMin,
+        dryInitMin,
+        dryActualMin,
+        initMin,
+        actualMin,
+        washKwh: +washKwh.toFixed(2),
+        dryKwh: +dryKwh.toFixed(2),
+        totalKwh,
+        costGBP,
+        waterL
+      };
+    }
+
+    function fmtMin(m) {
+      const hrs = Math.floor(m / 60);
+      const mins = Math.round(m % 60);
+      if (hrs <= 0) return `${mins}m`;
+      return `${hrs}h ${String(mins).padStart(2,'0')}m`;
+    }
+    function fmtCost(kwh) {
+      return `£${(kwh * (state.tariffPence / 100)).toFixed(2)}`;
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // ==================== GEMINI API CALLER ====================
+    function getEffectiveThinkingLevel(model, level) {
+      const caps = MODEL_CAPS[model] || MODEL_CAPS['gemini-4-neon'];
+      const lvl = (level || 'HIGH').toUpperCase();
+      return caps.levels.includes(lvl) ? lvl : 'HIGH';
+    }
+
+    async function callGemini(parts, expectJson = true) {
+      const apiKey = (state.apiKey || '').trim();
+      if (!apiKey) {
+        openApiModal();
+        throw new Error('Add your Google AI Studio API key first to run AI analysis.');
+      }
+      const model = MODEL_CAPS[state.model] ? state.model : 'gemini-4-neon';
+      const caps = MODEL_CAPS[model];
+      const thinkingLevel = getEffectiveThinkingLevel(model, state.thinkingLevel);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const generationConfig = {
+        thinkingConfig: { thinkingLevel }
+      };
+      if (expectJson) generationConfig.responseMimeType = 'application/json';
+      if (!caps.isG4) generationConfig.temperature = 0.2;
+
+      const body = {
+        contents: [{ role: 'user', parts }],
+        generationConfig
+      };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = data?.error?.message || `HTTP ${res.status}`;
+        if (caps.paidOnly && (res.status === 400 || res.status === 403 || res.status === 404 || res.status === 429)) {
+          throw new Error(`${model} error (${res.status}): ${msg}. Note: ${model} requires a paid-tier (billing-linked) Gemini API key in Google AI Studio. For a free-tier key, switch to gemini-4-hydrogen or gemini-3.8-flash in API Settings.`);
+        }
+        if (res.status === 401 || res.status === 403) {
+          throw new Error(`API key rejected (${res.status}): ${msg}. Check that the key is restricted to Gemini API only and wait 60s if newly created.`);
+        }
+        if (res.status === 429) {
+          throw new Error(`Rate limit hit (429): wait a minute or switch to gemini-3.5-flash-lite in API Settings.`);
+        }
+        throw new Error(`Gemini API error (${res.status}): ${msg}`);
+      }
+      const resParts = data?.candidates?.[0]?.content?.parts || [];
+      const text = resParts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('');
+      if (!text) throw new Error('Gemini returned an empty response. Try again.');
+      if (!expectJson) return text;
+      const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        const match = cleaned.match(/\{[\s\S]*\}/);
+        if (match) return JSON.parse(match[0]);
+        throw new Error('Could not parse structured JSON from Gemini. Tap the button to retry.');
+      }
+    }
+
+    // ==================== HEADER, API MODAL & TARIFF ====================
+    function syncThinkingDropdown(model, currentLevel) {
+      const caps = MODEL_CAPS[model] || MODEL_CAPS['gemini-4-neon'];
+      const sel = document.getElementById('apiThinkingSelect');
+      const xhighOpt = sel.querySelector('option[value="XHIGH"]');
+      if (xhighOpt) xhighOpt.disabled = !caps.levels.includes('XHIGH');
+      sel.value = getEffectiveThinkingLevel(model, currentLevel);
+      const note = document.getElementById('apiModelTierNote');
+      if (note) {
+        note.textContent = caps.paidOnly
+          ? `${model} requires a paid-tier (billing-linked) project in Google AI Studio. Free-tier keys can use gemini-4-hydrogen or gemini-3.8-flash.`
+          : `${model} works on both free-tier and paid-tier Google AI Studio API keys.`;
+      }
+    }
+
+    function updateApiUi() {
+      const pill = document.getElementById('openApiModalBtn');
+      const banner = document.getElementById('apiMissingBanner');
+      const badge = document.getElementById('activeModelBadge');
+      const effLvl = getEffectiveThinkingLevel(state.model, state.thinkingLevel);
+      badge.textContent = `${state.model} · ${effLvl}`;
+      if (state.apiKey && state.apiKey.trim().length > 5) {
+        pill.className = 'api-pill ok';
+        pill.textContent = '🔑 API Ready';
+        banner.classList.add('hidden');
+      } else {
+        pill.className = 'api-pill missing';
+        pill.textContent = '🔑 Set API Key';
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function openApiModal() {
+      document.getElementById('apiKeyInput').value = state.apiKey;
+      document.getElementById('apiModelSelect').value = state.model;
+      syncThinkingDropdown(state.model, state.thinkingLevel);
+      document.getElementById('apiTestStatus').classList.add('hidden');
+      document.getElementById('apiModal').classList.remove('hidden');
+    }
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.add('hidden');
+    }
+
+    function setTariff(pence) {
+      const v = Math.max(1, Math.min(200, Number(pence) || 26.3));
+      state.tariffPence = v;
+      localStorage.setItem(LS.tariff, String(v));
+      document.getElementById('customTariffInput').value = v;
+      document.querySelectorAll('.tariff-pill').forEach(b => {
+        b.classList.toggle('active', Math.abs(parseFloat(b.dataset.tariff) - v) < 0.05);
+      });
+      renderPicker();
+      renderSim();
+      if (state.snap.planData) renderStep2Results();
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tabId}`));
+      if (tabId !== 'snap') stopLiveCamera();
+    }
+
+    // ==================== PIXEL LIVE CAMERA & IMAGE RESIZE ====================
+    function stopLiveCamera() {
+      if (state.snap.stream) {
+        state.snap.stream.getTracks().forEach(t => t.stop());
+        state.snap.stream = null;
+      }
+      const video = document.getElementById('liveVideo');
+      if (video) video.srcObject = null;
+      document.getElementById('viewfinderBox').classList.add('hidden');
+    }
+
+    async function startLiveCamera() {
+      const box = document.getElementById('viewfinderBox');
+      const status = document.getElementById('viewfinderStatusText');
+      const video = document.getElementById('liveVideo');
+      const retryBtn = document.getElementById('retryCamBtn');
+      const fallbackLbl = document.getElementById('fallbackSysCamLbl');
+
+      stopLiveCamera();
+      box.classList.remove('hidden');
+      retryBtn.classList.add('hidden');
+      fallbackLbl.classList.add('hidden');
+      status.textContent = `Starting ${state.snap.facingMode === 'environment' ? 'rear' : 'front'} camera...`;
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'Live viewfinder unavailable in this browser. Use System Camera below.';
+        fallbackLbl.classList.remove('hidden');
+        return;
+      }
+
+      const attempts = [
+        { video: { facingMode: { ideal: state.snap.facingMode }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false },
+        { video: { facingMode: state.snap.facingMode }, audio: false },
+        { video: true, audio: false }
+      ];
+
+      let stream = null, lastErr = null;
+      for (const constraints of attempts) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia(constraints);
+          break;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      if (!stream) {
+        status.textContent = `Camera permission blocked or busy (${lastErr?.name || 'Error'}). Tap System Camera instead.`;
+        retryBtn.classList.remove('hidden');
+        fallbackLbl.classList.remove('hidden');
+        return;
+      }
+
+      state.snap.stream = stream;
+      video.srcObject = stream;
+      try { await video.play(); } catch (_) {}
+      status.textContent = 'Live camera ready. Frame the pile and tap Capture Photo.';
+    }
+
+    function captureLiveFrame() {
+      const video = document.getElementById('liveVideo');
+      if (!video.videoWidth || !video.videoHeight) return;
+      const canvas = document.createElement('canvas');
+      const maxDim = 1024;
+      let w = video.videoWidth, h = video.videoHeight;
+      if (w > maxDim || h > maxDim) {
+        const scale = maxDim / Math.max(w, h);
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+      }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(video, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      setPhotoDataUrl(dataUrl, `Captured ${w}x${h} JPEG`);
+      stopLiveCamera();
+    }
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          setPhotoDataUrl(dataUrl, `${file.name || 'Photo'} (${w}x${h} JPEG)`);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setPhotoDataUrl(dataUrl, meta) {
+      state.snap.photoBase64 = dataUrl.split(',')[1];
+      state.snap.photoMime = 'image/jpeg';
+      document.getElementById('photoPreviewImg').src = dataUrl;
+      document.getElementById('photoMetaText').textContent = meta;
+      document.getElementById('photoPreviewWrap').classList.remove('hidden');
+      document.getElementById('snapErrorBox').classList.add('hidden');
+    }
+
+    // ==================== TAB 1: 2-STEP SNAP & WASH ====================
+    function showSnapError(msg) {
+      const box = document.getElementById('snapErrorBox');
+      if (!msg) { box.classList.add('hidden'); return; }
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function renderItemsTable() {
+      const card = document.getElementById('step1Card');
+      const tbody = document.getElementById('itemsTableBody');
+      const items = state.snap.items;
+      if (!items.length) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      let totalKg = 0;
+      tbody.innerHTML = items.map((it, idx) => {
+        const kg = Math.max(0.05, Number(it.kg) || 0.3);
+        totalKg += kg;
+        const tagClass = /new|bleed|destroy|delicate|synth|wool|silk/i.test(it.riskTag || '') ? 'b-red'
+                       : /heavy|terry|robe|bulky|dark/i.test(it.riskTag || '') ? 'b-amber' : 'b-green';
+        return `<tr>
+          <td><input class="tbl-input" data-idx="${idx}" data-field="name" value="${esc(it.name)}" /></td>
+          <td><input class="tbl-input sm" type="number" min="1" max="30" data-idx="${idx}" data-field="qty" value="${Number(it.qty)||1}" /></td>
+          <td><input class="tbl-input" data-idx="${idx}" data-field="fabricColour" value="${esc(it.fabricColour)}" /></td>
+          <td><input class="tbl-input sm" type="number" step="0.1" min="0.1" max="10" data-idx="${idx}" data-field="kg" value="${kg.toFixed(1)}" /></td>
+          <td><span class="badge ${tagClass}">${esc(it.riskTag || 'Standard')}</span></td>
+          <td><button type="button" class="btn btn-sm btn-danger" data-del-idx="${idx}" title="Remove item">×</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('itemsWeightBadge').textContent = `${totalKg.toFixed(1)} kg total`;
+      const warn = document.getElementById('itemsDryLimitWarn');
+      if (totalKg > 6.0) {
+        warn.textContent = `Total dry weight (${totalKg.toFixed(1)} kg) exceeds the 6.0 kg condenser dry limit. Split the load or air-dry part of it.`;
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+      document.getElementById('stalePlanBanner').classList.toggle('hidden', !state.snap.planStale);
+    }
+
+    function saveCupboard() {
+      localStorage.setItem(LS.cupboard, JSON.stringify(state.cupboard));
+    }
+    function cupboardSummaryText() {
+      const c = state.cupboard;
+      const podDesc = c.pod === 'bold'
+        ? 'Bold All-in-1 Spring Awakening 3-chamber pods (contains built-in softener and optical brighteners)'
+        : 'Ariel All-in-1 / Platinum 3-chamber blue pods (contains optical brighteners; avoid on new black cotton if fade-sensitive)';
+      const have = [podDesc, 'Manor Distilled Malt Vinegar (clear, good for stripping buildup in softener drawer)'];
+      if (c.colourLiquid) have.push('Colour-Safe Liquid Detergent');
+      if (c.calgon) have.push('Calgon Water Softener');
+      if (c.softener) have.push('Fabric Softener');
+      if (c.dryerBalls) have.push('Wool Dryer Balls');
+      return have.join('; ');
+    }
+
+    async function runStep1Identify(correctionText = '') {
+      showSnapError('');
+      if (!state.snap.photoBase64 && !correctionText && !state.snap.items.length) {
+        showSnapError('Snap or select a photo first, or tap "Start from Text List" / "Try Demo Mixed Pile".');
+        return;
+      }
+      const btn = correctionText ? document.getElementById('refineItemsBtn') : document.getElementById('step1Btn');
+      const oldTxt = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Identifying items...`;
+
+      try {
+        const prompt = correctionText
+          ? `You are an expert UK laundry assistant for an LG W4X5016TBB washer dryer.
+Current detected item list: ${JSON.stringify(state.snap.items)}
+User correction: "${correctionText}"
+Apply the user's correction accurately (add, remove, or modify items and recalculate dry kg realistically). Return ONLY valid JSON:
+{"items":[{"name":"string","qty":1,"fabricColour":"string","kg":0.5,"riskTag":"Short 1-3 word tag e.g. New Dark Dye / Heavy Terry / Synthetic Heat / Standard"}]}`
+          : `You are an expert UK laundry assistant inspecting a photo of clothes on the floor for an LG W4X5016TBB washer dryer.
+Identify ONLY the garments/items visible so the user can confirm them first (do NOT recommend wash programmes yet).
+Be realistic with dry weight in kg (e.g. bath towel ~0.6 kg, cotton robe ~1.1 kg, t-shirt ~0.18 kg, duvet cover ~0.9 kg, jeans ~0.65 kg).
+Return ONLY valid JSON:
+{"items":[{"name":"string","qty":1,"fabricColour":"string","kg":0.5,"riskTag":"Short 1-3 word tag e.g. New Dark Dye / Heavy Terry / Synthetic Heat / Standard"}]}`;
+
+        const parts = [{ text: prompt }];
+        if (state.snap.photoBase64) {
+          parts.push({ inlineData: { mimeType: state.snap.photoMime, data: state.snap.photoBase64 } });
+        }
+
+        const res = await callGemini(parts, true);
+        if (!Array.isArray(res.items) || !res.items.length) {
+          throw new Error('No laundry items could be identified. Try a clearer photo or add items manually.');
+        }
+        state.snap.items = res.items.map(it => ({
+          name: it.name || 'Item',
+          qty: Number(it.qty) || 1,
+          fabricColour: it.fabricColour || 'Cotton',
+          kg: Math.max(0.1, Number(it.kg) || 0.4),
+          riskTag: it.riskTag || 'Standard'
+        }));
+        if (state.snap.planData) state.snap.planStale = true;
+        document.getElementById('aiCorrectionInput').value = '';
+        renderItemsTable();
+        document.getElementById('step1Card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        showSnapError(err.message || String(err));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldTxt;
+      }
+    }
+
+    function normalizeLoadPlan(rawLoad) {
+      const validProgIds = PROGRAMMES.map(p => p.id);
+      const prog = validProgIds.includes(rawLoad.progId) ? rawLoad.progId : 'cotton';
+      const progObj = PROGRAMMES.find(p => p.id === prog);
+      const temp = progObj.temps.includes(Number(rawLoad.temp)) ? Number(rawLoad.temp) : progObj.defTemp;
+      const spin = progObj.spins.includes(Number(rawLoad.spin)) ? Number(rawLoad.spin) : progObj.defSpin;
+      const validDry = DRY_OPTIONS.map(d => d.id);
+      const dry = progObj.canDry && validDry.includes(rawLoad.dry) ? rawLoad.dry : (progObj.canDry ? 'No' : 'No');
+      const density = ['light','standard','heavy'].includes(rawLoad.density) ? rawLoad.density : 'standard';
+      const weight = Math.max(0.5, Math.min(11, Number(rawLoad.weight) || 2.5));
+      const cfg = {
+        prog, weight, density, temp, spin,
+        rinse: !!rawLoad.rinse,
+        pre: progObj.pre && !!rawLoad.pre,
+        turbo: progObj.turbo && !!rawLoad.turbo,
+        dry
+      };
+      const est = estimateCycle(cfg);
+      return { ...rawLoad, cfg, progName: progObj.name, est };
+    }
+
+    async function runStep2GeneratePlan() {
+      showSnapError('');
+      if (!state.snap.items.length) {
+        showSnapError('Add or identify at least one item first.');
+        return;
+      }
+      const btn = document.getElementById('step2Btn');
+      const oldTxt = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Building LG W4X5016TBB Plan...`;
+
+      try {
+        const progIds = PROGRAMMES.map(p => p.id).join(', ');
+        const prompt = `You are a specialist engineer for the LG W4X5016TBB (11kg wash / 6kg dry, Bristol hard water UK).
+Confirmed laundry items: ${JSON.stringify(state.snap.items)}
+User's drying goal: "${state.snap.dryGoal}" (Allowed ThinQ Dry values ONLY: "No", "Iron", "Cupboard", "Extra", "Cupboard+", "Low Temperature")
+Garment Care & Split Suggestions enabled: ${state.snap.splitMode}
+Available cupboard supplies ONLY: ${cupboardSummaryText()}
+
+Rules:
+- Use ONLY valid progId from: ${progIds}.
+- Pre Wash MUST be false when recommending pods in the drum.
+- NEVER recommend store-bought products inside "cupboardChecklist" unless they are in the user's available supplies above. Put any helpful store extras strictly in "optionalStoreUpgrades".
+- Always return BOTH "splitPlan" (1 to 3 protected loads) AND "singlePlan" (1 compromise load washing everything together) so the user can compare and optionally ignore the split.
+- Name specific garments from the confirmed list in "garmentRisks" with severity "CRITICAL", "HIGH", or "MODERATE".
+- Be direct, practical, British English, and avoid em-dashes.
+
+Return ONLY valid JSON:
+{
+  "splitRecommended": true,
+  "splitPlan": [
+    {
+      "title": "Load 1: White Cotton Robe & Towels",
+      "itemsIncluded": ["item names"],
+      "weight": 3.0,
+      "density": "light|standard|heavy",
+      "progId": "cotton",
+      "temp": 40,
+      "spin": 1000,
+      "rinse": true,
+      "pre": false,
+      "turbo": false,
+      "dry": "Low Temperature",
+      "cupboardChecklist": ["Step using exact cupboard supplies and prep"],
+      "optionalStoreUpgrades": ["Optional upgrade if user wants to buy later"]
+    }
+  ],
+  "singlePlan": {
+    "title": "Single Load Compromise (All Items Together)",
+    "itemsIncluded": ["all items"],
+    "weight": 4.5,
+    "density": "standard",
+    "progId": "cotton",
+    "temp": 30,
+    "spin": 1000,
+    "rinse": true,
+    "pre": false,
+    "turbo": false,
+    "dry": "No",
+    "cupboardChecklist": ["Step"],
+    "optionalStoreUpgrades": ["Optional"]
+  },
+  "benefits": {
+    "multipleLoads": ["Concrete benefit 1", "Concrete benefit 2"],
+    "singleLoad": ["Concrete benefit 1", "Concrete benefit 2"]
+  },
+  "garmentRisks": [
+    {
+      "item": "Exact item name",
+      "severity": "CRITICAL|HIGH|MODERATE",
+      "risk": "Plain-English explanation of what happens if washed together in 1 load"
+    }
+  ]
+}`;
+
+        const data = await callGemini([{ text: prompt }], true);
+        if (!data || !Array.isArray(data.splitPlan) || !data.singlePlan) {
+          throw new Error('AI returned an incomplete plan structure. Please retry Step 2.');
+        }
+        state.snap.planData = {
+          splitRecommended: data.splitRecommended !== false,
+          splitLoads: data.splitPlan.map(normalizeLoadPlan),
+          singleLoad: normalizeLoadPlan(data.singlePlan),
+          benefits: data.benefits || { multipleLoads: [], singleLoad: [] },
+          garmentRisks: Array.isArray(data.garmentRisks) ? data.garmentRisks : []
+        };
+        state.snap.planView = (state.snap.splitMode && state.snap.planData.splitLoads.length > 1) ? 'split' : 'single';
+        state.snap.planStale = false;
+        renderItemsTable();
+        renderStep2Results();
+        document.getElementById('step2Results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        showSnapError(err.message || String(err));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldTxt;
+      }
+    }
+
+    function loadDemoPile() {
+      showSnapError('');
+      state.snap.items = [
+        { name: 'White Cotton Dressing Gown', qty: 1, fabricColour: '100% Cotton Terry (White)', kg: 1.1, riskTag: 'Heavy Terry' },
+        { name: 'New Black Cotton Robe', qty: 1, fabricColour: '100% Cotton Terry (New Black)', kg: 1.1, riskTag: 'New Dark Dye' },
+        { name: 'Bath Towels (Used)', qty: 3, fabricColour: '100% Cotton Terry (Grey/Cream)', kg: 1.8, riskTag: 'Heavy Terry' },
+        { name: 'Synthetic Gym Tops', qty: 2, fabricColour: 'Polyester / Elastane (Dark)', kg: 0.4, riskTag: 'Synthetic Heat' }
+      ];
+      const splitLoads = [
+        normalizeLoadPlan({
+          title: 'Load 1: White Robe & 3 Bath Towels',
+          itemsIncluded: ['White Cotton Dressing Gown', '3x Bath Towels'],
+          weight: 2.9, density: 'heavy', progId: 'cotton', temp: 40, spin: 1000, rinse: true, pre: false, turbo: false, dry: 'Low Temperature',
+          cupboardChecklist: [
+            'Drop 1 blue pod into the back of the empty drum first (Pre Wash stays OFF).',
+            'Pour 80 ml Manor Distilled Vinegar into the softener compartment below MAX to soften Bristol hard water buildup.',
+            'Remove or knot the robe belt so it does not tangle the towels and trigger UE.',
+            'For maximum fluffiness, shake the wet robe and towels loose before drying on Low Temperature (under 3.5 kg limit).'
+          ],
+          optionalStoreUpgrades: ['Add 3 to 4 wool dryer balls during drying to lift terry loops and cut dry time.', 'Add a Calgon tablet to bind hard water minerals.']
+        }),
+        normalizeLoadPlan({
+          title: 'Load 2: New Black Robe & Gym Tops (Colour + Synthetic Safe)',
+          itemsIncluded: ['New Black Cotton Robe', '2x Synthetic Gym Tops'],
+          weight: 1.5, density: 'standard', progId: 'colour_care', temp: 30, spin: 800, rinse: false, pre: false, turbo: false, dry: 'No',
+          cupboardChecklist: [
+            'Wash the brand new black robe separately from whites on its first wash to catch excess dark dye.',
+            'Use 1 pod only if needed (note: standard Ariel/Bold pods have optical brighteners that gently fade blacks over time).',
+            'Keep Dry set to No: gym elastane shrinks and loses stretch in condenser heat, and the black robe keeps its shop plushness best when shaken and air-dried or Low Temp dried alone.'
+          ],
+          optionalStoreUpgrades: ['Switch to a Colour-Safe Liquid detergent without optical brighteners to keep the black robe jet-black.']
+        })
+      ];
+      const singleLoad = normalizeLoadPlan({
+        title: 'Single Load Compromise (All 7 Items Together)',
+        itemsIncluded: ['White Cotton Robe', 'New Black Cotton Robe', '3x Bath Towels', '2x Gym Tops'],
+        weight: 4.4, density: 'heavy', progId: 'cotton', temp: 30, spin: 1000, rinse: true, pre: false, turbo: true, dry: 'No',
+        cupboardChecklist: [
+          'Forced down to 30°C and Dry: No to avoid melting gym tops and setting black dye into the white robe.',
+          'Drop 1 pod at the back of the drum before loading; remove both robe belts.',
+          'Air-dry everything afterwards, or pull out the gym tops before running Dry Only on the terry.'
+        ],
+        optionalStoreUpgrades: ['Add a colour catcher sheet if washing the new black robe with the white robe.']
+      });
+
+      state.snap.planData = {
+        splitRecommended: true,
+        splitLoads,
+        singleLoad,
+        benefits: {
+          multipleLoads: [
+            'Zero dye bleed from the brand new black robe onto your white cotton robe and cream towels.',
+            'Keeps gym elastane out of high heat while letting towels and the white robe get a proper 40°C clean and Low Temp fluff dry.'
+          ],
+          singleLoad: [
+            'Saves machine runtime and uses less electricity and water upfront (because drying must be turned off).',
+            'Only one cycle to load and unload if you are short on time and happy to air-dry everything.'
+          ]
+        },
+        garmentRisks: [
+          { item: 'White Cotton Dressing Gown & Cream Towels', severity: 'CRITICAL', risk: 'Washing with the unwashed New Black Cotton Robe risks permanent grey/blue dye transfer on the first wash.' },
+          { item: '2x Synthetic Gym Tops', severity: 'CRITICAL', risk: 'Condenser Cupboard heat damages elastane fibres, causes shrinkage, and locks sweat odours into polyester.' },
+          { item: 'New Black Cotton Robe', severity: 'HIGH', risk: 'High heat (60°C or Cupboard dry) strips the soft pile and accelerates fading, especially with optical brightener pods.' }
+        ]
+      };
+      state.snap.planView = state.snap.splitMode ? 'split' : 'single';
+      state.snap.planStale = false;
+      renderItemsTable();
+      renderStep2Results();
+      document.getElementById('step1Card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderStep2Results() {
+      const pd = state.snap.planData;
+      const wrap = document.getElementById('step2Results');
+      if (!pd) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+
+      const splitMin = pd.splitLoads.reduce((a, l) => a + l.est.actualMin, 0);
+      const splitKwh = +(pd.splitLoads.reduce((a, l) => a + l.est.totalKwh, 0)).toFixed(2);
+      const splitWater = pd.splitLoads.reduce((a, l) => a + l.est.waterL, 0);
+      const singleMin = pd.singleLoad.est.actualMin;
+      const singleKwh = pd.singleLoad.est.totalKwh;
+      const singleWater = pd.singleLoad.est.waterL;
+
+      const diffMin = splitMin - singleMin;
+      const diffKwh = +(splitKwh - singleKwh).toFixed(2);
+      const diffWater = splitWater - singleWater;
+
+      document.getElementById('compSummaryBadge').textContent = `${pd.splitLoads.length} Loads vs 1 Load`;
+      document.getElementById('comparisonKpis').innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">Time Difference</div>
+          <div class="kpi-val" style="color:${diffMin > 0 ? 'var(--amber)' : 'var(--green)'};">${diffMin >= 0 ? '+' : '-'}${fmtMin(Math.abs(diffMin))}</div>
+          <div class="kpi-sub">Split ${fmtMin(splitMin)} vs 1 Load ${fmtMin(singleMin)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Energy Delta</div>
+          <div class="kpi-val">${diffKwh >= 0 ? '+' : ''}${diffKwh.toFixed(2)} kWh</div>
+          <div class="kpi-sub">Split ${splitKwh.toFixed(2)} vs 1 Load ${singleKwh.toFixed(2)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">UK Cost Delta</div>
+          <div class="kpi-val">${diffKwh >= 0 ? '+' : '-'}${fmtCost(Math.abs(diffKwh))}</div>
+          <div class="kpi-sub">Split ${fmtCost(splitKwh)} vs 1 Load ${fmtCost(singleKwh)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Water Delta</div>
+          <div class="kpi-val">${diffWater >= 0 ? '+' : ''}${diffWater} L</div>
+          <div class="kpi-sub">Split ${splitWater}L vs 1 Load ${singleWater}L</div>
+        </div>
+      `;
+
+      const multList = (pd.benefits?.multipleLoads || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Optimised temp and drying per fabric group.</li>';
+      const singList = (pd.benefits?.singleLoad || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Single cycle with less handling.</li>';
+      document.getElementById('comparisonBenefits').innerHTML = `
+        <div class="compare-box">
+          <div style="font-weight:700; color:var(--green); margin-bottom:5px;">🛡️ Benefits of Multiple Loads (${pd.splitLoads.length})</div>
+          <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--muted);">${multList}</ul>
+        </div>
+        <div class="compare-box">
+          <div style="font-weight:700; color:var(--amber); margin-bottom:5px;">⚡ Benefits of Single Load (1 Wash)</div>
+          <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--muted);">${singList}</ul>
+        </div>
+      `;
+
+      const risks = pd.garmentRisks || [];
+      document.getElementById('garmentRisksList').innerHTML = risks.length
+        ? risks.map(r => {
+            const sev = (r.severity || 'MODERATE').toUpperCase();
+            const cls = sev.includes('CRIT') ? 'critical' : (sev.includes('HIGH') ? 'high' : '');
+            const bdg = sev.includes('CRIT') ? '<span class="badge b-red">CRITICAL / DESTROY RISK</span>'
+                      : sev.includes('HIGH') ? '<span class="badge b-amber">HIGH RISK</span>'
+                      : '<span class="badge b-blue">MODERATE RISK</span>';
+            return `<div class="risk-item ${cls}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong style="font-size:13.5px;">${esc(r.item)}</strong>${bdg}
+              </div>
+              <div style="font-size:12.5px; color:var(--muted);">${esc(r.risk)}</div>
+            </div>`;
+          }).join('')
+        : `<div class="callout ok" style="margin-bottom:0;">No major garment destruction risks detected for washing these items together.</div>`;
+
+      // Switcher state
+      const splitBtn = document.getElementById('chooseSplitBtn');
+      const singleBtn = document.getElementById('chooseSingleBtn');
+      document.getElementById('chooseSplitTitle').textContent = `🛡️ Recommended: Split into ${pd.splitLoads.length} Load${pd.splitLoads.length > 1 ? 's' : ''}`;
+      document.getElementById('chooseSplitSub').textContent = `${fmtMin(splitMin)} total · ${splitKwh.toFixed(2)} kWh (${fmtCost(splitKwh)})`;
+      document.getElementById('chooseSingleSub').textContent = `${fmtMin(singleMin)} · ${singleKwh.toFixed(2)} kWh (${fmtCost(singleKwh)})`;
+
+      splitBtn.className = `plan-tab ${state.snap.planView === 'split' ? 'active-split' : ''}`;
+      singleBtn.className = `plan-tab ${state.snap.planView === 'single' ? 'active-single' : ''}`;
+
+      const loadsToShow = state.snap.planView === 'split' ? pd.splitLoads : [pd.singleLoad];
+      document.getElementById('activePlanCards').innerHTML = loadsToShow.map((ld, idx) => {
+        const c = ld.cfg, e = ld.est;
+        const checks = (ld.cupboardChecklist || []).map((step, sIdx) =>
+          `<li><input type="checkbox" id="chk_${idx}_${sIdx}" /><label for="chk_${idx}_${sIdx}">${esc(step)}</label></li>`
+        ).join('');
+        const upgrades = (ld.optionalStoreUpgrades || []).length
+          ? `<div style="margin-top:10px; padding:9px 11px; border-radius:8px; background:var(--bg); border:1px dashed var(--border-light); font-size:12px; color:var(--muted);">
+               <strong style="color:var(--indigo);">🛒 Optional Store Upgrade:</strong> ${ld.optionalStoreUpgrades.map(esc).join(' · ')}
+             </div>` : '';
+        return `<div style="background:var(--elev); border:1px solid var(--border-light); border-radius:var(--radius); padding:13px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <strong style="font-size:14.5px;">${esc(ld.title)}</strong>
+            <span class="badge b-blue">${c.weight.toFixed(1)} kg · ${esc(c.density)}</span>
+          </div>
+          ${ld.itemsIncluded?.length ? `<div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Items: ${ld.itemsIncluded.map(esc).join(', ')}</div>` : ''}
+          <div class="settings-grid">
+            <div class="setting-cell"><div class="s-k">Programme</div><div class="s-v">${esc(ld.progName)}</div></div>
+            <div class="setting-cell"><div class="s-k">Temp</div><div class="s-v">${c.temp === 0 ? 'Cold' : c.temp + '°C'}</div></div>
+            <div class="setting-cell"><div class="s-k">Spin</div><div class="s-v">${c.spin === 0 ? 'No Spin' : c.spin + ' RPM'}</div></div>
+            <div class="setting-cell"><div class="s-k">Rinse</div><div class="s-v">${c.rinse ? 'Rinse+' : 'Normal'}</div></div>
+            <div class="setting-cell"><div class="s-k">TurboWash</div><div class="s-v">${c.turbo ? 'On' : 'Off'}</div></div>
+            <div class="setting-cell"><div class="s-k">Dry</div><div class="s-v">${esc(c.dry)}</div></div>
+          </div>
+          <div class="kpi-grid" style="margin-top:8px;">
+            <div class="kpi-box"><div class="kpi-label">Est. Time</div><div class="kpi-val">${fmtMin(e.actualMin)}</div><div class="kpi-sub">Init readout ~${fmtMin(e.initMin)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Energy</div><div class="kpi-val">${e.totalKwh} kWh</div><div class="kpi-sub">Wash ${e.washKwh} + Dry ${e.dryKwh}</div></div>
+            <div class="kpi-box"><div class="kpi-label">UK Cost</div><div class="kpi-val">${fmtCost(e.totalKwh)}</div><div class="kpi-sub">@ ${state.tariffPence}p/kWh</div></div>
+            <div class="kpi-box"><div class="kpi-label">Water</div><div class="kpi-val">${e.waterL} L</div><div class="kpi-sub">${c.dry !== 'No' ? 'Incl. condenser' : 'Wash only'}</div></div>
+          </div>
+          <div class="section-label" style="margin-top:8px;">Prep &amp; Dosing Checklist (From Your Cupboard)</div>
+          <ul class="checklist">${checks}</ul>
+          ${upgrades}
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-sm btn-primary" data-handoff-load="${idx}">🎛️ Open in Cycle Simulator</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-handoff-load]').forEach(b => {
+        b.addEventListener('click', () => {
+          const i = Number(b.dataset.handoffLoad);
+          const load = (state.snap.planView === 'split' ? pd.splitLoads : [pd.singleLoad])[i];
+          if (load) loadIntoSimulator(load.cfg);
+        });
+      });
+    }
+
+    // ==================== TAB 2: SMART PICKER ====================
+    function renderPicker() {
+      const grid = document.getElementById('pickerPresets');
+      grid.innerHTML = PRESETS.map(p => `
+        <button type="button" class="preset-btn ${state.picker.presetId === p.id ? 'active' : ''}" data-preset="${p.id}">
+          <div class="p-title">${esc(p.title)}</div>
+          <div class="p-meta">${esc(p.meta)}</div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS.find(x => x.id === btn.dataset.preset);
+          if (!p) return;
+          state.picker.presetId = p.id;
+          state.picker.weight = p.weight;
+          state.picker.dry = p.dry;
+          document.getElementById('pickerWeightSlider').value = p.weight;
+          renderPicker();
+        });
+      });
+
+      const preset = PRESETS.find(p => p.id === state.picker.presetId) || PRESETS[0];
+      const progObj = PROGRAMMES.find(p => p.id === preset.prog) || PROGRAMMES[0];
+      document.getElementById('pickerWeightLabel').textContent = `${state.picker.weight.toFixed(1)} kg`;
+
+      const dryGrid = document.getElementById('pickerDryGrid');
+      dryGrid.innerHTML = DRY_OPTIONS.map(d => {
+        const disabled = !progObj.canDry && d.id !== 'No';
+        return `<button type="button" class="dry-btn ${state.picker.dry === d.id ? 'active' : ''}" data-pdry="${d.id}" ${disabled ? 'disabled' : ''}>
+          <span class="dry-name">${d.label}</span>
+          <span class="dry-sub">${d.sub}</span>
+        </button>`;
+      }).join('');
+      dryGrid.querySelectorAll('[data-pdry]').forEach(b => {
+        b.addEventListener('click', () => { state.picker.dry = b.dataset.pdry; renderPicker(); });
+      });
+
+      const warns = [];
+      if (state.picker.dry !== 'No' && state.picker.weight > 6.0) {
+        warns.push('<div class="callout danger">Load exceeds the 6.0 kg condenser drying capacity. Split before drying or switch Dry to No.</div>');
+      }
+      if (state.picker.dry === 'Low Temperature' && state.picker.weight > 3.5) {
+        warns.push('<div class="callout warn">Low Temperature dry is rated up to 3.5 kg. Heavier loads may finish slightly damp on thick seams.</div>');
+      }
+      document.getElementById('pickerWarnings').innerHTML = warns.join('');
+
+      const cfg = {
+        prog: preset.prog, weight: state.picker.weight, density: preset.density,
+        temp: preset.temp, spin: preset.spin, rinse: preset.rinse,
+        pre: preset.pre, turbo: preset.turbo, dry: progObj.canDry ? state.picker.dry : 'No'
+      };
+      const est = estimateCycle(cfg);
+
+      document.getElementById('pickerRecTitle').textContent = preset.title;
+      document.getElementById('pickerRecProgBadge').textContent = `${progObj.name} (${progObj.fixed && cfg.dry === 'No' ? 'Fixed Time' : 'AI-Sensed'})`;
+      document.getElementById('pickerSettingsGrid').innerHTML = `
+        <div class="setting-cell"><div class="s-k">Programme</div><div class="s-v">${esc(progObj.name)}</div></div>
+        <div class="setting-cell"><div class="s-k">Temp</div><div class="s-v">${cfg.temp === 0 ? 'Cold' : cfg.temp + '°C'}</div></div>
+        <div class="setting-cell"><div class="s-k">Spin</div><div class="s-v">${cfg.spin === 0 ? 'No Spin' : cfg.spin + ' RPM'}</div></div>
+        <div class="setting-cell"><div class="s-k">Rinse</div><div class="s-v">${cfg.rinse ? 'Rinse+' : 'Normal'}</div></div>
+        <div class="setting-cell"><div class="s-k">TurboWash</div><div class="s-v">${cfg.turbo ? 'On' : 'Off'}</div></div>
+        <div class="setting-cell"><div class="s-k">Dry</div><div class="s-v">${esc(cfg.dry)}</div></div>
+      `;
+      document.getElementById('pickerKpis').innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">Initial Readout</div><div class="kpi-val">${fmtMin(est.initMin)}</div><div class="kpi-sub">${est.isFixed ? 'Shown upfront' : 'Shown after ---'}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Likely Actual</div><div class="kpi-val">${fmtMin(est.actualMin)}</div><div class="kpi-sub">Incl. sensor drift</div></div>
+        <div class="kpi-box"><div class="kpi-label">Energy &amp; Cost</div><div class="kpi-val">${est.totalKwh} kWh</div><div class="kpi-sub">${fmtCost(est.totalKwh)} @ ${state.tariffPence}p</div></div>
+        <div class="kpi-box"><div class="kpi-label">Est. Water</div><div class="kpi-val">${est.waterL} L</div><div class="kpi-sub">Wash ${est.washKwh} + Dry ${est.dryKwh} kWh</div></div>
+      `;
+      document.getElementById('pickerTips').textContent = preset.tips;
+      document.getElementById('pickerToSimBtn').onclick = () => loadIntoSimulator(cfg);
+    }
+
+    // ==================== TAB 3: CYCLE SIMULATOR ====================
+    function loadIntoSimulator(cfg) {
+      state.sim = { ...state.sim, ...cfg };
+      enforceSimConstraints();
+      renderSim();
+      switchTab('sim');
+    }
+
+    function enforceSimConstraints() {
+      const p = PROGRAMMES.find(x => x.id === state.sim.prog) || PROGRAMMES[0];
+      if (!p.temps.includes(state.sim.temp)) state.sim.temp = p.defTemp;
+      if (!p.spins.includes(state.sim.spin)) state.sim.spin = p.defSpin;
+      if (!p.turbo) state.sim.turbo = false;
+      if (!p.pre) state.sim.pre = false;
+      if (!p.canDry) state.sim.dry = 'No';
+      if (['cotton_dry','easycare_dry','dry_only'].includes(p.id) && state.sim.dry === 'No') {
+        state.sim.dry = 'Cupboard';
+      }
+    }
+
+    function initSimDropdown() {
+      const sel = document.getElementById('simProgSelect');
+      const dial = PROGRAMMES.filter(p => p.loc === 'Dial');
+      const cloud = PROGRAMMES.filter(p => p.loc === 'ThinQ Cloud');
+      sel.innerHTML = `
+        <optgroup label="Physical Dial (13)">
+          ${dial.map(p => `<option value="${p.id}">${esc(p.name)} (${p.fixed ? 'Fixed' : 'AI-Sensed'} · max ${p.maxKg || 'Empty'}kg)</option>`).join('')}
+        </optgroup>
+        <optgroup label="ThinQ Cloud Cycles (16)">
+          ${cloud.map(p => `<option value="${p.id}">${esc(p.name)} (${p.fixed ? 'Fixed' : 'AI-Sensed'} · max ${p.maxKg}kg)</option>`).join('')}
+        </optgroup>
+      `;
+    }
+
+    function renderSim() {
+      enforceSimConstraints();
+      const s = state.sim;
+      const p = PROGRAMMES.find(x => x.id === s.prog) || PROGRAMMES[0];
+      const est = estimateCycle(s);
+
+      document.getElementById('simProgSelect').value = s.prog;
+      document.getElementById('simWeightSlider').value = s.weight;
+      document.getElementById('simWeightVal').textContent = `${s.weight.toFixed(1)} kg`;
+
+      const badge = document.getElementById('simSenseBadge');
+      badge.textContent = est.isFixed ? 'Fixed Time Upfront' : 'AI-Sensed (---)';
+      badge.className = `badge ${est.isFixed ? 'b-green' : 'b-blue'}`;
+
+      document.querySelectorAll('#simDensityRow .choice-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.dens === s.density);
+      });
+
+      const allTemps = [0, 20, 30, 40, 60, 95];
+      document.getElementById('simTempRow').innerHTML = allTemps.map(t => `
+        <button type="button" class="choice-pill ${s.temp === t ? 'active' : ''}" data-stemp="${t}" ${p.temps.includes(t) ? '' : 'disabled'}>
+          ${t === 0 ? 'Cold' : t + '°C'}
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-stemp]').forEach(b => b.addEventListener('click', () => { state.sim.temp = Number(b.dataset.stemp); renderSim(); }));
+
+      const allSpins = [0, 400, 800, 1000, 1200, 1400];
+      document.getElementById('simSpinRow').innerHTML = allSpins.map(sp => `
+        <button type="button" class="choice-pill ${s.spin === sp ? 'active' : ''}" data-sspin="${sp}" ${p.spins.includes(sp) ? '' : 'disabled'}>
+          ${sp === 0 ? 'No' : sp}
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-sspin]').forEach(b => b.addEventListener('click', () => { state.sim.spin = Number(b.dataset.sspin); renderSim(); }));
+
+      const rinseBtn = document.getElementById('simRinseBtn');
+      rinseBtn.textContent = `Rinse: ${s.rinse ? 'Rinse+' : 'Normal'}`;
+      rinseBtn.classList.toggle('active', s.rinse);
+
+      const preBtn = document.getElementById('simPreWashBtn');
+      preBtn.textContent = `Pre Wash: ${s.pre ? 'On' : 'Off'}`;
+      preBtn.disabled = !p.pre;
+      preBtn.classList.toggle('active', s.pre);
+
+      const turboBtn = document.getElementById('simTurboBtn');
+      turboBtn.textContent = `TurboWash: ${s.turbo ? 'On' : 'Off'}`;
+      turboBtn.disabled = !p.turbo;
+      turboBtn.classList.toggle('active', s.turbo);
+
+      // Dry grid with live +Xm deltas relative to Dry: No
+      const baseNoDry = estimateCycle({ ...s, dry: 'No' });
+      const isDryOnly = ['cotton_dry','easycare_dry','dry_only'].includes(p.id);
+      document.getElementById('simDryGrid').innerHTML = DRY_OPTIONS.map(d => {
+        const disabled = (!p.canDry && d.id !== 'No') || (isDryOnly && d.id === 'No');
+        const alt = disabled ? null : estimateCycle({ ...s, dry: d.id });
+        const delta = alt ? Math.max(0, alt.actualMin - baseNoDry.actualMin) : 0;
+        const sub = d.id === 'No' ? 'Wash only' : (disabled ? 'Locked' : `+${fmtMin(delta)}`);
+        return `<button type="button" class="dry-btn ${s.dry === d.id ? 'active' : ''}" data-sdry="${d.id}" ${disabled ? 'disabled' : ''}>
+          <span class="dry-name">${d.label}</span>
+          <span class="dry-sub">${sub}</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-sdry]').forEach(b => b.addEventListener('click', () => { state.sim.dry = b.dataset.sdry; renderSim(); }));
+
+      const warns = [];
+      if (p.maxKg > 0 && s.weight > p.maxKg) {
+        warns.push(`<div class="callout warn">${esc(p.name)} is rated up to ${p.maxKg} kg (currently ${s.weight.toFixed(1)} kg).</div>`);
+      }
+      if (s.dry !== 'No' && s.weight > 6.0) {
+        warns.push('<div class="callout danger">Condenser drying max load is 6.0 kg. Overloading causes extreme runtimes and creased damp spots.</div>');
+      }
+      if (s.dry === 'Low Temperature' && s.weight > 3.5) {
+        warns.push('<div class="callout warn">Low Temperature dry max capacity is 3.5 kg.</div>');
+      }
+      if (s.pre) {
+        warns.push('<div class="callout warn">Pre Wash is ON: do not put a detergent pod in the drum or it will dissolve and drain before the main wash.</div>');
+      }
+      document.getElementById('simWarnings').innerHTML = warns.join('');
+
+      document.getElementById('simKpis').innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">Initial Readout</div><div class="kpi-val">${fmtMin(est.initMin)}</div><div class="kpi-sub">${est.isFixed ? 'Fixed upfront' : 'After --- sweep'}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Likely Actual</div><div class="kpi-val">${fmtMin(est.actualMin)}</div><div class="kpi-sub">${est.actualMin > est.initMin ? `+${est.actualMin - est.initMin}m sensor drift` : 'Minimal drift'}</div></div>
+        <div class="kpi-box"><div class="kpi-label">Total Energy</div><div class="kpi-val">${est.totalKwh} kWh</div><div class="kpi-sub">Wash ${est.washKwh} + Dry ${est.dryKwh}</div></div>
+        <div class="kpi-box"><div class="kpi-label">UK Cost / Water</div><div class="kpi-val">${fmtCost(est.totalKwh)}</div><div class="kpi-sub">~${est.waterL} L water</div></div>
+      `;
+
+      const phases = [
+        { name: 'AI Sense', min: est.senseMin, color: '#94a3b8' },
+        { name: 'Wash & Heat', min: est.washMin, color: '#38bdf8' },
+        { name: 'Rinsing', min: est.rinseMin, color: '#818cf8' },
+        { name: 'Spin', min: est.spinMin, color: '#34d399' },
+        { name: 'Condenser Dry', min: est.dryHeatedMin, color: '#fbbf24' },
+        { name: 'Cool Down', min: est.coolMin, color: '#f87171' }
+      ].filter(x => x.min > 0);
+      const totalP = phases.reduce((a, b) => a + b.min, 0) || 1;
+      document.getElementById('simPhaseBar').innerHTML = phases.map(ph =>
+        `<div class="phase-seg" style="width:${(ph.min / totalP * 100).toFixed(1)}%; background:${ph.color};" title="${ph.name}: ${ph.min}m"></div>`
+      ).join('');
+      document.getElementById('simPhaseLegend').innerHTML = phases.map(ph =>
+        `<span><i class="dot" style="background:${ph.color};"></i>${ph.name} (${fmtMin(ph.min)})</span>`
+      ).join('');
+
+      document.getElementById('simImpactNote').innerHTML =
+        `<strong>Live Breakdown:</strong> Wash uses <strong>${est.washKwh} kWh (${fmtCost(est.washKwh)})</strong>` +
+        (s.dry !== 'No' ? ` and Condenser Dry (${esc(s.dry)}) adds <strong>${est.dryKwh} kWh (${fmtCost(est.dryKwh)})</strong> plus ~${Math.round(est.dryActualMin / 60 * 14.5)} L of cooling water.` : `. Skipping condenser dry saves ~1.5 to 2.8 kWh on this load.`);
+    }
+
+    // ==================== TAB 4: DECODER DIRECTORY ====================
+    function renderProgDirectory(query = '') {
+      const q = query.trim().toLowerCase();
+      const rows = PROGRAMMES.filter(p =>
+        !q || p.name.toLowerCase().includes(q) || p.use.toLowerCase().includes(q) || p.loc.toLowerCase().includes(q)
+      );
+      document.getElementById('progDirBody').innerHTML = rows.map(p => `
+        <tr>
+          <td><strong>${esc(p.name)}</strong></td>
+          <td><span class="badge ${p.loc === 'Dial' ? 'b-blue' : 'b-indigo'}">${p.loc}</span></td>
+          <td><span class="badge ${p.fixed ? 'b-green' : 'b-muted'}">${p.fixed ? 'Fixed' : 'AI-Sensed'}</span></td>
+          <td>${p.maxKg ? p.maxKg + ' kg' : 'Empty'}</td>
+          <td style="color:var(--muted);">${esc(p.use)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== TAB 5: PANEL & CODES ====================
+    function inspectPanelItem(key) {
+      const info = PANEL_INFO[key];
+      if (!info) return;
+      document.querySelectorAll('[data-inspect]').forEach(el => {
+        el.classList.toggle('selected', el.dataset.inspect === key);
+      });
+      document.getElementById('panelInspector').innerHTML = `<strong>${esc(info.title)}:</strong> ${esc(info.body)}`;
+    }
+
+    function renderCodes() {
+      const q = (document.getElementById('codeSearchInput').value || '').trim().toLowerCase();
+      const filtered = FAULT_CODES.filter(c => {
+        const catOk = state.codeCat === 'all' || c.cat === state.codeCat;
+        const qOk = !q || c.code.toLowerCase().includes(q) || c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      document.getElementById('codeGrid').innerHTML = filtered.map(c => {
+        const bCls = c.cat === 'status' ? 'b-blue' : (c.cat === 'diy' ? 'b-amber' : 'b-red');
+        const bLbl = c.cat === 'status' ? 'Status' : (c.cat === 'diy' ? 'DIY Fix' : 'Service');
+        return `<button type="button" class="code-card" data-code="${esc(c.code)}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="code-tag">${esc(c.code)}</span>
+            <span class="badge ${bCls}">${bLbl}</span>
+          </div>
+          <div style="font-size:12px; font-weight:600; color:var(--text);">${esc(c.title)}</div>
+        </button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-code]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = FAULT_CODES.find(x => x.code === btn.dataset.code);
+          if (!item) return;
+          document.getElementById('panelSevenSeg').textContent = item.code;
+          const detail = document.getElementById('codeDetailBox');
+          detail.className = `callout ${item.cat === 'status' ? 'info' : (item.cat === 'diy' ? 'warn' : 'danger')}`;
+          detail.innerHTML = `<strong>${esc(item.code)} (${esc(item.title)}):</strong> ${esc(item.desc)}`;
+          detail.classList.remove('hidden');
+          document.querySelectorAll('.code-card').forEach(x => x.classList.toggle('active', x.dataset.code === item.code));
+        });
+      });
+    }
+
+    // ==================== WIRE UP ALL EVENTS ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+      // Tariff
+      document.querySelectorAll('.tariff-pill').forEach(b => {
+        b.addEventListener('click', () => setTariff(parseFloat(b.dataset.tariff)));
+      });
+      document.getElementById('customTariffInput').addEventListener('input', e => setTariff(parseFloat(e.target.value)));
+
+      // API Modal
+      document.getElementById('openApiModalBtn').addEventListener('click', openApiModal);
+      document.getElementById('bannerOpenApiBtn').addEventListener('click', openApiModal);
+      document.getElementById('activeModelBadge').addEventListener('click', openApiModal);
+      document.getElementById('closeApiModalBtn').addEventListener('click', closeApiModal);
+      document.getElementById('apiModal').addEventListener('click', e => { if (e.target.id === 'apiModal') closeApiModal(); });
+      document.getElementById('apiModelSelect').addEventListener('change', e => {
+        syncThinkingDropdown(e.target.value, document.getElementById('apiThinkingSelect').value);
+      });
+
+      document.getElementById('saveApiBtn').addEventListener('click', () => {
+        state.apiKey = document.getElementById('apiKeyInput').value.trim();
+        state.model = document.getElementById('apiModelSelect').value;
+        state.thinkingLevel = getEffectiveThinkingLevel(state.model, document.getElementById('apiThinkingSelect').value);
+        localStorage.setItem(LS.key, state.apiKey);
+        localStorage.setItem(LS.model, state.model);
+        localStorage.setItem(LS.thinking, state.thinkingLevel);
+        updateApiUi();
+        closeApiModal();
+      });
+      document.getElementById('clearApiBtn').addEventListener('click', () => {
+        state.apiKey = '';
+        localStorage.removeItem(LS.key);
+        document.getElementById('apiKeyInput').value = '';
+        updateApiUi();
+        const st = document.getElementById('apiTestStatus');
+        st.className = 'callout warn';
+        st.textContent = 'Saved API key cleared from this device.';
+        st.classList.remove('hidden');
+      });
+      document.getElementById('testApiBtn').addEventListener('click', async () => {
+        const st = document.getElementById('apiTestStatus');
+        state.apiKey = document.getElementById('apiKeyInput').value.trim();
+        state.model = document.getElementById('apiModelSelect').value;
+        state.thinkingLevel = getEffectiveThinkingLevel(state.model, document.getElementById('apiThinkingSelect').value);
+        localStorage.setItem(LS.key, state.apiKey);
+        localStorage.setItem(LS.model, state.model);
+        localStorage.setItem(LS.thinking, state.thinkingLevel);
+        updateApiUi();
+        st.className = 'callout info';
+        st.textContent = `Testing ${state.model} (thinking: ${state.thinkingLevel})...`;
+        st.classList.remove('hidden');
+        try {
+          const reply = await callGemini([{ text: 'Reply with the single word: OK' }], false);
+          st.className = 'callout ok';
+          st.textContent = `Connected to ${state.model} (${state.thinkingLevel}). Response: ${reply.trim().slice(0, 40)}`;
+        } catch (err) {
+          st.className = 'callout danger';
+          st.textContent = err.message || String(err);
+        }
+      });
+
+      // Camera & File Inputs
+      document.getElementById('startLiveCamBtn').addEventListener('click', startLiveCamera);
+      document.getElementById('retryCamBtn').addEventListener('click', startLiveCamera);
+      document.getElementById('closeCamBtn').addEventListener('click', stopLiveCamera);
+      document.getElementById('snapFrameBtn').addEventListener('click', captureLiveFrame);
+      document.getElementById('flipCamBtn').addEventListener('click', () => {
+        state.snap.facingMode = state.snap.facingMode === 'environment' ? 'user' : 'environment';
+        startLiveCamera();
+      });
+
+      ['cameraInput', 'galleryInput'].forEach(id => {
+        const inp = document.getElementById(id);
+        inp.addEventListener('change', e => {
+          if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+          inp.value = '';
+        });
+      });
+
+      const dz = document.getElementById('dropzone');
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+      });
+      window.addEventListener('paste', e => {
+        const items = e.clipboardData?.items || [];
+        for (const it of items) {
+          if (it.type.startsWith('image/')) { handleImageFile(it.getAsFile()); break; }
+        }
+      });
+      document.getElementById('clearPhotoBtn').addEventListener('click', () => {
+        state.snap.photoBase64 = null;
+        document.getElementById('photoPreviewWrap').classList.add('hidden');
+      });
+
+      // Snap & Wash controls
+      document.getElementById('bannerDemoBtn').addEventListener('click', loadDemoPile);
+      document.getElementById('loadDemoPileBtn').addEventListener('click', loadDemoPile);
+      document.getElementById('startTextListBtn').addEventListener('click', () => {
+        if (!state.snap.items.length) {
+          state.snap.items = [{ name: 'Cotton T-Shirts', qty: 4, fabricColour: 'Cotton (Mixed)', kg: 0.8, riskTag: 'Standard' }];
+        }
+        renderItemsTable();
+        document.getElementById('step1Card').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('#snapDryGoalRow .choice-pill').forEach(b => {
+        b.addEventListener('click', () => {
+          state.snap.dryGoal = b.dataset.goal;
+          document.querySelectorAll('#snapDryGoalRow .choice-pill').forEach(x => x.classList.toggle('active', x === b));
+        });
+      });
+      document.getElementById('splitModeToggle').addEventListener('change', e => {
+        state.snap.splitMode = e.target.checked;
+      });
+
+      // Cupboard controls
+      document.querySelectorAll('#podTypeRow .choice-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.pod === state.cupboard.pod);
+        b.addEventListener('click', () => {
+          state.cupboard.pod = b.dataset.pod;
+          saveCupboard();
+          document.querySelectorAll('#podTypeRow .choice-pill').forEach(x => x.classList.toggle('active', x === b));
+        });
+      });
+      const extraMap = [
+        ['extraColourLiquid', 'colourLiquid'],
+        ['extraCalgon', 'calgon'],
+        ['extraSoftener', 'softener'],
+        ['extraDryerBalls', 'dryerBalls']
+      ];
+      extraMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        el.checked = !!state.cupboard[key];
+        el.addEventListener('change', () => { state.cupboard[key] = el.checked; saveCupboard(); });
+      });
+
+      // Step 1 & Step 2 actions
+      document.getElementById('step1Btn').addEventListener('click', () => runStep1Identify(''));
+      document.getElementById('refineItemsBtn').addEventListener('click', () => {
+        const txt = document.getElementById('aiCorrectionInput').value.trim();
+        if (!txt) return;
+        runStep1Identify(txt);
+      });
+      document.getElementById('addItemRowBtn').addEventListener('click', () => {
+        state.snap.items.push({ name: 'New Item', qty: 1, fabricColour: 'Cotton', kg: 0.4, riskTag: 'Standard' });
+        if (state.snap.planData) state.snap.planStale = true;
+        renderItemsTable();
+      });
+      document.getElementById('itemsTableBody').addEventListener('input', e => {
+        const idx = Number(e.target.dataset.idx);
+        const field = e.target.dataset.field;
+        if (Number.isNaN(idx) || !field || !state.snap.items[idx]) return;
+        state.snap.items[idx][field] = (field === 'qty' || field === 'kg') ? Number(e.target.value) : e.target.value;
+        if (state.snap.planData) {
+          state.snap.planStale = true;
+          document.getElementById('stalePlanBanner').classList.remove('hidden');
+        }
+        const tot = state.snap.items.reduce((a, x) => a + (Number(x.kg) || 0), 0);
+        document.getElementById('itemsWeightBadge').textContent = `${tot.toFixed(1)} kg total`;
+      });
+      document.getElementById('itemsTableBody').addEventListener('click', e => {
+        const del = e.target.closest('[data-del-idx]');
+        if (!del) return;
+        state.snap.items.splice(Number(del.dataset.delIdx), 1);
+        if (state.snap.planData) state.snap.planStale = true;
+        renderItemsTable();
+      });
+      document.getElementById('step2Btn').addEventListener('click', runStep2GeneratePlan);
+      document.getElementById('chooseSplitBtn').addEventListener('click', () => { state.snap.planView = 'split'; renderStep2Results(); });
+      document.getElementById('chooseSingleBtn').addEventListener('click', () => { state.snap.planView = 'single'; renderStep2Results(); });
+
+      // Picker
+      document.getElementById('pickerWeightSlider').addEventListener('input', e => {
+        state.picker.weight = parseFloat(e.target.value);
+        renderPicker();
+      });
+
+      // Simulator
+      initSimDropdown();
+      document.getElementById('simProgSelect').addEventListener('change', e => { state.sim.prog = e.target.value; renderSim(); });
+      document.getElementById('simWeightSlider').addEventListener('input', e => { state.sim.weight = parseFloat(e.target.value); renderSim(); });
+      document.querySelectorAll('#simDensityRow .choice-pill').forEach(b => {
+        b.addEventListener('click', () => { state.sim.density = b.dataset.dens; renderSim(); });
+      });
+      document.getElementById('simRinseBtn').addEventListener('click', () => { state.sim.rinse = !state.sim.rinse; renderSim(); });
+      document.getElementById('simPreWashBtn').addEventListener('click', () => { state.sim.pre = !state.sim.pre; renderSim(); });
+      document.getElementById('simTurboBtn').addEventListener('click', () => { state.sim.turbo = !state.sim.turbo; renderSim(); });
+
+      document.getElementById('benchWhitesBtn').addEventListener('click', () => loadIntoSimulator({
+        prog:'cotton', weight:1.6, density:'light', temp:30, spin:1200, rinse:false, pre:false, turbo:false, dry:'Cupboard'
+      }));
+      document.getElementById('benchBeddingBtn').addEventListener('click', () => loadIntoSimulator({
+        prog:'cotton', weight:4.5, density:'standard', temp:40, spin:1400, rinse:true, pre:false, turbo:true, dry:'Cupboard'
+      }));
+      document.getElementById('benchTowelsBtn').addEventListener('click', () => loadIntoSimulator({
+        prog:'cotton', weight:3.8, density:'heavy', temp:60, spin:1400, rinse:true, pre:false, turbo:true, dry:'Cupboard'
+      }));
+
+      // Decoder search
+      document.getElementById('progSearchInput').addEventListener('input', e => renderProgDirectory(e.target.value));
+
+      // Panel & Codes
+      document.querySelectorAll('[data-inspect]').forEach(el => {
+        el.addEventListener('click', () => inspectPanelItem(el.dataset.inspect));
+      });
+      document.getElementById('toggleBlinkBtn').addEventListener('click', () => {
+        state.panelBlink = !state.panelBlink;
+        const washIc = document.querySelector('[data-inspect="wash_ic"]');
+        if (washIc) {
+          washIc.classList.toggle('lit', state.panelBlink);
+          washIc.classList.toggle('blink', state.panelBlink);
+        }
+      });
+      document.getElementById('codeSearchInput').addEventListener('input', renderCodes);
+      document.querySelectorAll('#codeCatRow .choice-pill').forEach(b => {
+        b.addEventListener('click', () => {
+          state.codeCat = b.dataset.cat;
+          document.querySelectorAll('#codeCatRow .choice-pill').forEach(x => x.classList.toggle('active', x === b));
+          renderCodes();
+        });
+      });
+
+      // Initial render
+      updateApiUi();
+      setTariff(state.tariffPence);
+      renderProgDirectory();
+      renderCodes();
+    });
+  })();
+  </script>
+</body>
+</html>

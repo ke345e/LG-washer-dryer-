@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Bristol Washer (LG W4X5016TBB)",
+  "short_name": "Bristol Washer",
+  "description": "AI laundry photo analyser, calibrated cycle simulator, and control panel decoder for the LG W4X5016TBB washer dryer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
